@@ -1,0 +1,27 @@
+SHELL        = /bin/sh
+home         = /home/home3/tardieu/HMG_dev/ExternalLibraries/petsc-2.3.3-p6/externalpackages/SCALAPACK
+USEMPI       = -DUsingMpiBlacs
+SENDIS       = -DSndIsLocBlk
+WHATMPI      = -DUseMpi2
+BLACSDBGLVL  = -DBlacsDebugLvl=1
+BLACSLIB     = -Wl,-rpath,/home/home3/tardieu/HMG_dev/ExternalLibraries/petsc-2.3.3-p6/externalpackages/blacs-dev/linux-gnu-c-debug -L/home/home3/tardieu/HMG_dev/ExternalLibraries/petsc-2.3.3-p6/externalpackages/blacs-dev/linux-gnu-c-debug -lblacs
+SMPLIB       = 
+SCALAPACKLIB = $(home)/linux-gnu-c-debug/libscalapack.a 
+CBLACSLIB    = $(BLACSCINIT) $(BLACSLIB) $(BLACSCINIT)
+FBLACSLIB    = $(BLACSFINIT) $(BLACSLIB) $(BLACSFINIT)
+CDEFS        =-DAdd_ -DUsingMpiBlacs
+PBLASdir     = $(home)/PBLAS
+SRCdir       = $(home)/SRC
+TOOLSdir     = $(home)/TOOLS
+REDISTdir    = $(home)/REDIST
+F77          = /logiciels/impi/bin64/mpiifort
+F77FLAGS     =  -fPIC -g  
+F77LOADER    = /logiciels/impi/bin64/mpiifort
+F77LOADFLAGS =   -fPIC -g  
+CC           = /logiciels/impi/bin64/mpiicc
+CCFLAGS      =  -fPIC -g 
+CCLOADER     = /logiciels/impi/bin64/mpiicc
+CCLOADFLAGS  =    -fPIC -g 
+ARCH         = /usr/bin/ar
+ARCHFLAGS    = cr
+RANLIB       = /usr/bin/ranlib

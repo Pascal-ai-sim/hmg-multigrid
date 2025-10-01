@@ -1,0 +1,48 @@
+DEBUT(MEMOIRE=_F(DYNAMIQUE=1))
+
+MAIL=LIRE_MAILLAGE(FORMAT='MED',);
+
+MODI_MAILLAGE(reuse =MAIL,
+              MAILLAGE=MAIL,
+              ORIE_PEAU_3D=_F(GROUP_MA='PEAU_INT',),
+              );
+
+MATER=DEFI_MATERIAU(ELAS=_F(E=180000.0,
+                            NU=0.3,
+                            RHO=7700.0,
+                            ALPHA=1.5e-05,),);
+
+MODM=AFFE_MODELE(MAILLAGE=MAIL,
+                 AFFE=_F(TOUT='OUI',
+                         PHENOMENE='MECANIQUE',
+                         MODELISATION='3D',),);
+
+CHMAT=AFFE_MATERIAU(MAILLAGE=MAIL,
+                    AFFE=_F(TOUT='OUI',
+                            MATER=MATER,
+                            TEMP_REF=20.0,),);
+
+CH1=AFFE_CHAR_MECA(MODELE=MODM,
+                   PRES_REP=_F(GROUP_MA='PEAU_INT',
+                               PRES=2000.0,),);
+
+CH2=AFFE_CHAR_CINE(MODELE=MODM,
+                  MECA_IMPO=_F(GROUP_MA=('BORD_MEL','BORD_CH','BORD_FR'),
+                               DX=0.0,
+                               DY=0.0,
+                               DZ=0.0,),);
+
+RESU=MECA_STATIQUE(MODELE=MODM,
+                   CHAM_MATER=CHMAT,
+                   SOLVEUR=_F(
+#                              METHODE='PETSC',RENUM='SANS',
+#                              METHODE='GCPC',NIVE_REMPLISSAGE=5,
+#                              METHODE='MUMPS',RENUM='METIS',
+                              ),
+                   EXCIT=(_F(CHARGE=CH1,),
+                          _F(CHARGE=CH2,),
+                          ),
+                   INFO=2,);
+
+FIN();
+

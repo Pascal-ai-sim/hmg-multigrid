@@ -1,0 +1,740 @@
+
+ ESSAIII ***************************************
+
+ Version parallèle de Code_aster compilée avec MPI
+ Exécution sur le processeur de nom claut682 de rang 0
+ Nombre de processeurs utilisés 1
+==========================================
+==========================================
+DEBUT(ERREUR=_F(ERREUR_F='ABORT'))
+
+MAIL=LIRE_MAILLAGE(FORMAT='MED',);
+
+
+MATER=DEFI_MATERIAU(ELAS=_F(E=180000.0,
+                            NU=0.3,
+                            RHO=7700.0,
+                            ALPHA=1.5e-05,),
+                    THER=_F(LAMBDA=15.0),
+                            );
+
+MODT=AFFE_MODELE(MAILLAGE=MAIL,
+                 AFFE=_F(TOUT='OUI',
+                         PHENOMENE='THERMIQUE',
+                         MODELISATION='3D',),);
+
+CHMAT=AFFE_MATERIAU(MAILLAGE=MAIL,
+                    AFFE=_F(TOUT='OUI',
+                            MATER=MATER,),);
+
+CHT1=AFFE_CHAR_THER(MODELE=MODT,
+                   FLUX_REP=_F(GROUP_MA='Press',
+                               FLUN=0.1,),);
+
+CHT2=AFFE_CHAR_CINE(MODELE=MODT,
+                  THER_IMPO=_F(GROUP_MA='Encast',
+                               TEMP=0.0,),);
+
+RESU=THER_LINEAIRE(MODELE=MODT,
+                   CHAM_MATER=CHMAT,
+                   SOLVEUR=_F(METHODE='PETSC',RENUM='SANS',ALGORITHME='CR',
+                              PRE_COND='HMG',
+                   ),
+                   EXCIT=(_F(CHARGE=CHT1,),
+                          _F(CHARGE=CHT2,),
+                          ),
+                   INFO=2,);
+
+FIN();
+
+==========================================
+==========================================
+
+ PARAMETRES DE LA GESTION MEMOIRE JEVEUX  
+ =======================================
+ LIMITE MEMOIRE STATIQUE       :        1048576 OCTETS (       1.000 Mo)
+ MEMOIRE DISPONIBLE            :        1048576 OCTETS
+ MEMOIRE PRISE                 :        1048576 OCTETS (       1.000 Mo)
+ LIMITE MEMOIRE DYNAMIQUE      :      133169152 OCTETS (     127.000 Mo)
+
+ LIMITE TAILLE DES BASES       :        48.00   Go 
+ =======================================
+
+    #  ------------------------------------------------------------------------------------------ 
+    #  COMMANDE NO :  0001            CONCEPT DE TYPE : 
+    #  -------------                  ----------------- 
+   DEBUT(PAR_LOT='OUI',
+        IMPR_MACRO='NON',
+        MEMOIRE=_F(GESTION='RAPIDE',
+                   TYPE_ALLOCATION=1,
+                   TAILLE_BLOC=800.0,
+                   DYNAMIQUE=1),
+        ERREUR=_F(ERREUR_F='ABORT'),
+        RESERVE_CPU=_F(BORNE=900),
+        MESURE_TEMPS=_F(NIVE_DETAIL=1),
+        );
+
+                                        -- CODE_ASTER -- VERSION DE DEVELOPPEMENT 10.00.30 --
+
+                                                 VERSION PARALLELE COMPILEE AVEC MPI
+
+                                                   COPYRIGHT  EDF-R&D 1991 - 2009
+
+                                               EXECUTION DU : MA-23-MARS-2010 09:59:49
+
+                                                   PLATE-FORME : CLAUT682        
+
+                                                NB MAX PROC OpenMP:   1             
+
+                                                     SYSTEME : LINUX           
+
+                                                       CPU : X86_64          
+
+   
+   !----------------------------------------------------------------------------------------------------------------------!
+   ! <A> <SUPERVIS_40>                                                                                                    !
+   !                                                                                                                      !
+   !                                                                                                                      !
+   !  Vous utilisez une version dont les routines suivantes ont été surchargées :                                         !
+   !    apets1.F, apets2.F, apets3.F, apets4.F, apetsc.F, apetsr.F, copieDDLsDansHMG copieMaillageDan crsvpe.f, jjprem.f, !
+   ! lireConversionAs python.c                                                                                            !
+   !                                                                                                                      !
+   !                                                                                                                      !
+   !                                                                                                                      !
+   ! Ceci est une alarme. Si vous ne comprenez pas le sens de cette                                                       !
+   ! alarme, vous pouvez obtenir des résultats inattendus !                                                               !
+   !----------------------------------------------------------------------------------------------------------------------!
+   
+
+
+
+
+  Valeur initiale du temps CPU maximum =   300 secondes
+  Valeur du temps CPU maximum passé aux commandes =   270 secondes
+  Réserve CPU prévue = 30 secondes
+
+ Debut de lecture
+
+
+     RE-OUVERTURE DE LA BASE
+
+     NOM DE LA BASE                          :  ELEMBASE
+     CREEE AVEC LA VERSION                   :  10.00.30
+     NOMBRE D'ENREGISTREMENTS UTILISES       :  18
+     NOMBRE D'ENREGISTREMENTS MAXIMUM        :  512
+     LONGUEUR D'ENREGISTREMENT (OCTETS)      :  819200
+     NOMBRE D'IDENTIFICATEURS UTILISES       :  113
+     TAILLE MAXIMUM DU REPERTOIRE            :  300
+     POURCENTAGE D'UTILISATION DU REPERTOIRE :  37 %
+
+
+     FERMETURE DE LA BASE
+
+     NOM DE LA BASE                          :  ELEMBASE
+     NOMBRE D'ENREGISTREMENTS UTILISES       :  18
+     NOMBRE D'ENREGISTREMENTS MAXIMUM        :  512
+     LONGUEUR D'ENREGISTREMENT (OCTETS)      :  819200
+     NOMBRE TOTAL D'ENTREES/SORTIES          :  44
+     NOMBRE D'IDENTIFICATEURS UTILISES       :  113
+     TAILLE MAXIMUM DU REPERTOIRE            :  300
+     POURCENTAGE D'UTILISATION DU REPERTOIRE :  37 %
+
+ Relecture des catalogues dans ELEMBASE faite.
+
+ fin de lecture (durée  0.010000  s.) 
+  
+    #  USAGE DE LA MEMOIRE JEVEUX
+    #     - MEMOIRE DYNAMIQUE CONSOMMEE :        18.73 Mo (MAXIMUM ATTEINT :        22.43 Mo) 
+    #     - MEMOIRE UTILISEE            :         7.55 Mo (MAXIMUM ATTEINT :        13.62 Mo) 
+    #  USAGE DE LA MEMOIRE POUR LE PROCESSUS
+    #     - VmData :       145.10 Mo - VmSize :       245.55 Mo 
+
+    #  FIN COMMANDE NO : 0001   USER+SYST:        0.05s (SYST:        0.04s, ELAPS:        1.04s)
+    #  ------------------------------------------------------------------------------------------
+
+    #  ------------------------------------------------------------------------------------------ 
+    #  COMMANDE NO :  0002            CONCEPT DE TYPE : maillage_sdaster
+    #  -------------                  ----------------- 
+   MAIL=LIRE_MAILLAGE(INFO=1,
+                     INFO_MED=1,
+                     VERI_MAIL=_F(APLAT=1.E-3,
+                                  VERIF='OUI'),
+                     UNITE=20,
+                     FORMAT='MED',
+                     );
+
+
+  -> Lecture de la famille numéro   -4 de nom FAM_-4_Encast.
+
+      Groupe numéro      1 : Encast
+
+  -> Lecture de la famille numéro   -5 de nom FAM_-5_Press.
+
+      Groupe numéro      1 : Press
+  ====== VERIFICATION DU MAILLAGE ======
+
+
+------------ MAILLAGE MAIL     - IMPRESSIONS NIVEAU  1 ------------
+
+MA-23-MARS-2010 09:59:50                                                        
+
+NOMBRE DE NOEUDS                        1331
+
+NOMBRE DE MAILLES                       1720
+                              SEG2                  120
+                              QUAD4                 600
+                              HEXA8                1000
+
+NOMBRE DE GROUPES DE MAILLES               2
+                              Encast             100
+                              Press              100
+
+--------------------------------------------------------------------------------
+
+  
+    #  USAGE DE LA MEMOIRE JEVEUX
+    #     - MEMOIRE DYNAMIQUE CONSOMMEE :        18.94 Mo (MAXIMUM ATTEINT :        22.43 Mo) 
+    #     - MEMOIRE UTILISEE            :         7.53 Mo (MAXIMUM ATTEINT :        13.62 Mo) 
+    #  USAGE DE LA MEMOIRE POUR LE PROCESSUS
+    #     - VmData :       145.63 Mo - VmSize :       246.09 Mo 
+
+    #  FIN COMMANDE NO : 0002   USER+SYST:        0.04s (SYST:        0.00s, ELAPS:        0.03s)
+    #  ------------------------------------------------------------------------------------------
+
+    #  ------------------------------------------------------------------------------------------ 
+    #  COMMANDE NO :  0003            CONCEPT DE TYPE : mater_sdaster
+    #  -------------                  ----------------- 
+   MATER=DEFI_MATERIAU(INFO=1,
+                      THER=_F(LAMBDA=15.0),
+                      ELAS=_F(ALPHA=1.5E-05,
+                              E=1.80000E5,
+                              NU=0.29999999999999999,
+                              RHO=7700.0),
+                      );
+
+
+ MATERIAU : MATER   
+ RELATION DE COMPORTEMENT: THER            
+                           ELAS            
+
+  
+    #  USAGE DE LA MEMOIRE JEVEUX
+    #     - MEMOIRE DYNAMIQUE CONSOMMEE :        18.94 Mo (MAXIMUM ATTEINT :        22.43 Mo) 
+    #     - MEMOIRE UTILISEE            :         7.53 Mo (MAXIMUM ATTEINT :        13.62 Mo) 
+    #  USAGE DE LA MEMOIRE POUR LE PROCESSUS
+    #     - VmData :       145.63 Mo - VmSize :       246.09 Mo 
+
+    #  FIN COMMANDE NO : 0003   USER+SYST:        0.00s (SYST:        0.00s, ELAPS:        0.01s)
+    #  ------------------------------------------------------------------------------------------
+Begin PrepareFineMesh
+
+  CorrectBoundaryTopology
+
+  IdentifyMeshTopologicalDimension
+
+  AddBoundaryConnectingCells
+
+Maximum topologoical dimension was not set, so it is computed.
+
+===>>> Edge Iter : 0 numEdgeCollapsingAttempt     : 299 numEdgeCollapsingSuccessful  : 93 percentageCollapseSuccessful : 31.1037
+===>>> Edge Iter : 1 numEdgeCollapsingAttempt     : 337 numEdgeCollapsingSuccessful  : 110 percentageCollapseSuccessful : 32.6409
+===>>> Edge Iter : 2 numEdgeCollapsingAttempt     : 274 numEdgeCollapsingSuccessful  : 95 percentageCollapseSuccessful : 34.6715
+===>>> Edge Iter : 3 numEdgeCollapsingAttempt     : 326 numEdgeCollapsingSuccessful  : 102 percentageCollapseSuccessful : 31.2883
+===>>> Edge Iter : 4 numEdgeCollapsingAttempt     : 413 numEdgeCollapsingSuccessful  : 90 percentageCollapseSuccessful : 21.7918
+===>>> Edge Iter : 5 numEdgeCollapsingAttempt     : 389 numEdgeCollapsingSuccessful  : 80 percentageCollapseSuccessful : 20.5656
+===>>> Edge Iter : 6 numEdgeCollapsingAttempt     : 363 numEdgeCollapsingSuccessful  : 75 percentageCollapseSuccessful : 20.6612
+===>>> Edge Iter : 7 numEdgeCollapsingAttempt     : 291 numEdgeCollapsingSuccessful  : 62 percentageCollapseSuccessful : 21.3058
+===>>> Edge Iter : 8 numEdgeCollapsingAttempt     : 341 numEdgeCollapsingSuccessful  : 48 percentageCollapseSuccessful : 14.0762
+===>>> Edge Iter : 9 numEdgeCollapsingAttempt     : 344 numEdgeCollapsingSuccessful  : 51 percentageCollapseSuccessful : 14.8256
+===>>> Edge Iter : 10 numEdgeCollapsingAttempt     : 347 numEdgeCollapsingSuccessful  : 53 percentageCollapseSuccessful : 15.2738
+===>>> Edge Iter : 11 numEdgeCollapsingAttempt     : 346 numEdgeCollapsingSuccessful  : 43 percentageCollapseSuccessful : 12.4277
+===>>> Edge Iter : 12 numEdgeCollapsingAttempt     : 331 numEdgeCollapsingSuccessful  : 36 percentageCollapseSuccessful : 10.8761
+===>>> Edge Iter : 13 numEdgeCollapsingAttempt     : 314 numEdgeCollapsingSuccessful  : 38 percentageCollapseSuccessful : 12.1019
+===>>> Edge Iter : 14 numEdgeCollapsingAttempt     : 303 numEdgeCollapsingSuccessful  : 33 percentageCollapseSuccessful : 10.8911
+===>>> Edge Iter : 15 numEdgeCollapsingAttempt     : 249 numEdgeCollapsingSuccessful  : 29 percentageCollapseSuccessful : 11.6466
+===>>> Edge Iter : 16 numEdgeCollapsingAttempt     : 185 numEdgeCollapsingSuccessful  : 21 percentageCollapseSuccessful : 11.3514
+===>>> Edge Iter : 17 numEdgeCollapsingAttempt     : 175 numEdgeCollapsingSuccessful  : 25 percentageCollapseSuccessful : 14.2857
+===>>> Edge Iter : 18 numEdgeCollapsingAttempt     : 163 numEdgeCollapsingSuccessful  : 20 percentageCollapseSuccessful : 12.2699
+===>>> Edge Iter : 19 numEdgeCollapsingAttempt     : 126 numEdgeCollapsingSuccessful  : 15 percentageCollapseSuccessful : 11.9048
+===>>> Edge Iter : 20 numEdgeCollapsingAttempt     : 170 numEdgeCollapsingSuccessful  : 17 percentageCollapseSuccessful : 10
+Processing Boundary Edge Swapping...
+===>>> Edge Iter : 21 numEdgeCollapsingAttempt     : 154 numEdgeCollapsingSuccessful  : 17 percentageCollapseSuccessful : 11.039
+===>>> Edge Iter : 22 numEdgeCollapsingAttempt     : 138 numEdgeCollapsingSuccessful  : 16 percentageCollapseSuccessful : 11.5942
+===>>> Edge Iter : 23 numEdgeCollapsingAttempt     : 145 numEdgeCollapsingSuccessful  : 13 percentageCollapseSuccessful : 8.96552
+===>>> Edge Iter : 24 numEdgeCollapsingAttempt     : 163 numEdgeCollapsingSuccessful  : 11 percentageCollapseSuccessful : 6.74847
+===>>> Edge Iter : 25 numEdgeCollapsingAttempt     : 147 numEdgeCollapsingSuccessful  : 13 percentageCollapseSuccessful : 8.84354
+===>>> Edge Iter : 26 numEdgeCollapsingAttempt     : 149 numEdgeCollapsingSuccessful  : 8 percentageCollapseSuccessful : 5.36913
+===>>> Edge Iter : 27 numEdgeCollapsingAttempt     : 104 numEdgeCollapsingSuccessful  : 9 percentageCollapseSuccessful : 8.65385
+===>>> Edge Iter : 28 numEdgeCollapsingAttempt     : 102 numEdgeCollapsingSuccessful  : 7 percentageCollapseSuccessful : 6.86275
+===>>> Edge Iter : 29 numEdgeCollapsingAttempt     : 96 numEdgeCollapsingSuccessful  : 6 percentageCollapseSuccessful : 6.25
+===>>> Edge Iter : 30 numEdgeCollapsingAttempt     : 82 numEdgeCollapsingSuccessful  : 9 percentageCollapseSuccessful : 10.9756
+===>>> Edge Iter : 31 numEdgeCollapsingAttempt     : 94 numEdgeCollapsingSuccessful  : 6 percentageCollapseSuccessful : 6.38298
+===>>> Edge Iter : 32 numEdgeCollapsingAttempt     : 99 numEdgeCollapsingSuccessful  : 5 percentageCollapseSuccessful : 5.05051
+===>>> Edge Iter : 33 numEdgeCollapsingAttempt     : 109 numEdgeCollapsingSuccessful  : 7 percentageCollapseSuccessful : 6.42202
+===>>> Edge Iter : 34 numEdgeCollapsingAttempt     : 63 numEdgeCollapsingSuccessful  : 6 percentageCollapseSuccessful : 9.52381
+===>>> Edge Iter : 35 numEdgeCollapsingAttempt     : 104 numEdgeCollapsingSuccessful  : 2 percentageCollapseSuccessful : 1.92308
+===>>> Edge Iter : 36 numEdgeCollapsingAttempt     : 80 numEdgeCollapsingSuccessful  : 4 percentageCollapseSuccessful : 5
+===>>> Edge Iter : 37 numEdgeCollapsingAttempt     : 47 numEdgeCollapsingSuccessful  : 3 percentageCollapseSuccessful : 6.38298
+===>>> Edge Iter : 38 numEdgeCollapsingAttempt     : 57 numEdgeCollapsingSuccessful  : 4 percentageCollapseSuccessful : 7.01754
+===>>> Edge Iter : 39 numEdgeCollapsingAttempt     : 85 numEdgeCollapsingSuccessful  : 1 percentageCollapseSuccessful : 1.17647
+===>>> Edge Iter : 40 numEdgeCollapsingAttempt     : 97 numEdgeCollapsingSuccessful  : 1 percentageCollapseSuccessful : 1.03093
+Processing Boundary Edge Swapping...
+===>>> Edge Iter : 41 numEdgeCollapsingAttempt     : 93 numEdgeCollapsingSuccessful  : 1 percentageCollapseSuccessful : 1.07527
+===>>> Edge Iter : 42 numEdgeCollapsingAttempt     : 101 numEdgeCollapsingSuccessful  : 1 percentageCollapseSuccessful : 0.990099
+===>>> Edge Iter : 43 numEdgeCollapsingAttempt     : 84 numEdgeCollapsingSuccessful  : 1 percentageCollapseSuccessful : 1.19048
+===>>> Edge Iter : 44 numEdgeCollapsingAttempt     : 98 numEdgeCollapsingSuccessful  : 1 percentageCollapseSuccessful : 1.02041
+Edge collapsing stopped because percentage of successful collapse was : 0, which is below 0.01%
+
+Number of initial points                 : 1331
+Number of final points                   : 43
+Percentage of points successfully removed: 14.8199
+Number of points removed successfully    : 1288
+Number of points removed attempted       : 8691
+
+
+Maximum number of points for the coarsest level has been reach before the generating the maximum number of levels.
+
+Coarsest level uses direct solver (KSPPREONLY + PCLU)
+
+    0 KSP Residual norm 2.157275524090e+00 
+    1 KSP Residual norm 2.081920461716e+00 
+    0 KSP Residual norm 4.913610043956e-02 
+    1 KSP Residual norm 4.623284732140e-02 
+  0 KSP preconditioned resid norm 2.873337506776e+01 true resid norm 3.800000000000e+02 ||Ae||/||Ax|| 1.000000000000e+00
+    0 KSP Residual norm 2.183914233779e+00 
+    1 KSP Residual norm 2.106512833097e+00 
+    0 KSP Residual norm 6.831703683102e-03 
+    1 KSP Residual norm 6.422818525300e-03 
+  1 KSP preconditioned resid norm 9.093866837199e-03 true resid norm 1.861311454747e+01 ||Ae||/||Ax|| 4.898188038809e-02
+    0 KSP Residual norm 6.296012375216e-03 
+    1 KSP Residual norm 5.919316579191e-03 
+    0 KSP Residual norm 5.868199153884e-03 
+    1 KSP Residual norm 5.517460180376e-03 
+  2 KSP preconditioned resid norm 7.372987117181e-04 true resid norm 1.915910207095e+00 ||Ae||/||Ax|| 5.041868966041e-03
+    0 KSP Residual norm 4.584657974261e-04 
+    1 KSP Residual norm 4.368510801043e-04 
+    0 KSP Residual norm 4.334948495164e-04 
+    1 KSP Residual norm 4.130214952770e-04 
+  3 KSP preconditioned resid norm 1.258559789365e-04 true resid norm 3.219463687053e-01 ||Ae||/||Ax|| 8.472272860665e-04
+    0 KSP Residual norm 7.880889933641e-05 
+    1 KSP Residual norm 7.525519346978e-05 
+    0 KSP Residual norm 7.418274550346e-05 
+    1 KSP Residual norm 7.084914152158e-05 
+  4 KSP preconditioned resid norm 2.245926995531e-05 true resid norm 5.376079939337e-02 ||Ae||/||Ax|| 1.414757878773e-04
+PC Object:
+  type: mg
+    MG: type is MULTIPLICATIVE, levels=2 cycles=v, pre-smooths=1, post-smooths=1
+  Coarse gride solver -- level 0 -------------------------------
+    KSP Object:(mg_coarse_)
+      type: preonly
+      maximum iterations=1, initial guess is zero
+      tolerances:  relative=1e-05, absolute=1e-50, divergence=10000
+      left preconditioning
+    PC Object:(mg_coarse_)
+      type: lu
+        LU: out-of-place factorization
+          matrix ordering: rcm
+        LU: tolerance for zero pivot 1e-12
+        LU: factor fill ratio needed 0
+             Factored matrix follows
+            Matrix Object:
+              type=aijmumps, rows=43, cols=43
+              total: nonzeros=0, allocated nonzeros=43
+                not using I-node routines
+                MUMPS run parameters:
+                  SYM (matrix type):                  0 
+                  PAR (host participation):           1 
+                  ICNTL(1) (output for error):        0 
+                  ICNTL(2) (output of diagnostic msg):-1 
+                  ICNTL(3) (output for global info):  -1 
+                  ICNTL(4) (level of printing):       0 
+                  ICNTL(5) (input mat struct):        0 
+                  ICNTL(6) (matrix prescaling):       7 
+                  ICNTL(7) (matrix ordering):         7 
+                  ICNTL(8) (scalling strategy):       77 
+                  ICNTL(9) (A/A^T x=b is solved):     1 
+                  ICNTL(10) (max num of refinements): 0 
+                  ICNTL(11) (error analysis):         0 
+                  ICNTL(12) (efficiency control):                         1 
+                  ICNTL(13) (efficiency control):                         0 
+                  ICNTL(14) (percentage of estimated workspace increase): 20 
+                  ICNTL(18) (input mat struct):                           0 
+                  ICNTL(19) (Shur complement info):                       0 
+                  ICNTL(20) (rhs sparse pattern):                         0 
+                  ICNTL(21) (solution struct):                            0 
+                  CNTL(1) (relative pivoting threshold):      0.01 
+                  CNTL(2) (stopping criterion of refinement): 1.49012e-08 
+                  CNTL(3) (absolute pivoting threshold):      0 
+                  CNTL(4) (value of static pivoting):         -1 
+      RINFO(1) (local estimated flops for the elimination after analysis): 
+             [0] 45209 
+      RINFO(2) (local estimated flops for the assembly after factorization): 
+             [0]  841 
+      RINFO(3) (local estimated flops for the elimination after factorization): 
+             [0]  45209 
+      INFO(15) (estimated size of (in MB) MUMPS internal data for running numerical factorization): 
+             [0] 1 
+      INFO(16) (size of (in MB) MUMPS internal data used during numerical factorization): 
+             [0] 1 
+      INFO(23) (num of pivots eliminated on this processor after factorization): 
+             [0] 43 
+                  RINFOG(1) (global estimated flops for the elimination after analysis): 45209 
+                  RINFOG(2) (global estimated flops for the assembly after factorization): 841 
+                  RINFOG(3) (global estimated flops for the elimination after factorization): 45209 
+                  INFOG(3) (estimated real workspace for factors on all processors after analysis): 1753 
+                  INFOG(4) (estimated integer workspace for factors on all processors after analysis): 166 
+                  INFOG(5) (estimated maximum front size in the complete tree): 37 
+                  INFOG(6) (number of nodes in the complete tree): 2 
+                  INFOG(7) (ordering option effectively uese after analysis): 2 
+                  INFOG(8) (structural symmetry in percent of the permuted matrix after analysis): 100 
+                  INFOG(9) (total real/complex workspace to store the matrix factors after factorization): 1753 
+                  INFOG(10) (total integer space store the matrix factors after factorization): 166 
+                  INFOG(11) (order of largest frontal matrix after factorization): 37 
+                  INFOG(12) (number of off-diagonal pivots): 0 
+                  INFOG(13) (number of delayed pivots after factorization): 0 
+                  INFOG(14) (number of memory compress after factorization): 0 
+                  INFOG(15) (number of steps of iterative refinement after solution): 0 
+                  INFOG(16) (estimated size (in MB) of all MUMPS internal data for factorization after analysis: value on the most memory consuming processor): 1 
+                  INFOG(17) (estimated size of all MUMPS internal data for factorization after analysis: sum over all processors): 1 
+                  INFOG(18) (size of all MUMPS internal data allocated during factorization: value on the most memory consuming processor): 1 
+                  INFOG(19) (size of all MUMPS internal data allocated during factorization: sum over all processors): 1 
+                  INFOG(20) (estimated number of entries in the factors): 1753 
+                  INFOG(21) (size in MB of memory effectively used during factorization - value on the most memory consuming processor): 1 
+                  INFOG(22) (size in MB of memory effectively used during factorization - sum over all processors): 1 
+                  INFOG(23) (after analysis: value of ICNTL(6) effectively used): 0 
+                  INFOG(24) (after analysis: value of ICNTL(12) effectively used): 1 
+                  INFOG(25) (after factorization: number of pivots modified by static pivoting): 0 
+      linear system matrix = precond matrix:
+      Matrix Object:
+        type=aijmumps, rows=43, cols=43
+        total: nonzeros=1285, allocated nonzeros=0
+          not using I-node routines
+  Down solver (pre-smoother) on level 1 -------------------------------
+    KSP Object:(mg_levels_1_)
+      type: chebychev
+        Chebychev: eigenvalue estimates:  min = 0.01, max = 100
+      maximum iterations=1, initial guess is zero
+      tolerances:  relative=1e-05, absolute=1e-50, divergence=10000
+      left preconditioning
+    PC Object:(mg_levels_1_)
+      type: sor
+        SOR: type = local_symmetric, iterations = 1, omega = 1
+      linear system matrix = precond matrix:
+      Matrix Object:
+        type=seqaij, rows=1331, cols=1331
+        total: nonzeros=29791, allocated nonzeros=29791
+          not using I-node routines
+  Up solver (post-smoother) on level 1 -------------------------------
+    KSP Object:(mg_levels_1_)
+      type: chebychev
+        Chebychev: eigenvalue estimates:  min = 0.01, max = 100
+      maximum iterations=1
+      tolerances:  relative=1e-05, absolute=1e-50, divergence=10000
+      left preconditioning
+    PC Object:(mg_levels_1_)
+      type: sor
+        SOR: type = local_symmetric, iterations = 1, omega = 1
+      linear system matrix = precond matrix:
+      Matrix Object:
+        type=seqaij, rows=1331, cols=1331
+        total: nonzeros=29791, allocated nonzeros=29791
+          not using I-node routines
+  linear system matrix = precond matrix:
+  Matrix Object:
+    type=seqaij, rows=1331, cols=1331
+    total: nonzeros=29791, allocated nonzeros=29791
+      not using I-node routines
+
+    #  ------------------------------------------------------------------------------------------ 
+    #  COMMANDE NO :  0004            CONCEPT DE TYPE : modele_sdaster
+    #  -------------                  ----------------- 
+   MODT=AFFE_MODELE(MAILLAGE=MAIL,
+                   INFO=1,
+                   AFFE=_F(PHENOMENE='THERMIQUE',
+                           TOUT='OUI',
+                           MODELISATION='3D'),
+                   PARTITION=_F(CHARGE_PROC0_MA=100,
+                                PARALLELISME='MAIL_DISPERSE'),
+                   VERI_JACOBIEN='OUI',
+                   );
+
+
+ SUR LES         1720 MAILLES DU MAILLAGE MAIL    
+    ON A DEMANDE L'AFFECTATION DE         1720
+    ON A PU EN AFFECTER                   1600
+
+    MODELISATION      ELEMENT FINI      TYPE MAILLE          NOMBRE
+    3D                THER_FACE4        QUAD4                   600
+    3D                THER_HEXA8        HEXA8                  1000
+#2 Calculs elementaires et assemblages            CPU (USER+SYST/SYST/ELAPS):      0.01      0.00      0.01
+  
+    #  USAGE DE LA MEMOIRE JEVEUX
+    #     - MEMOIRE DYNAMIQUE CONSOMMEE :        19.01 Mo (MAXIMUM ATTEINT :        22.43 Mo) 
+    #     - MEMOIRE UTILISEE            :         7.53 Mo (MAXIMUM ATTEINT :        18.05 Mo) 
+    #  USAGE DE LA MEMOIRE POUR LE PROCESSUS
+    #     - VmData :       145.74 Mo - VmSize :       246.20 Mo 
+
+    #  FIN COMMANDE NO : 0004   USER+SYST:        0.01s (SYST:        0.00s, ELAPS:        0.01s)
+    #  ------------------------------------------------------------------------------------------
+
+    #  ------------------------------------------------------------------------------------------ 
+    #  COMMANDE NO :  0005            CONCEPT DE TYPE : cham_mater
+    #  -------------                  ----------------- 
+   CHMAT=AFFE_MATERIAU(VARC_M_ZIRC=_F(),
+                      INFO=1,
+                      VARC_TEMP=_F(),
+                      MAILLAGE=MAIL,
+                      VARC_NEUT2=_F(),
+                      VARC_CORR=_F(),
+                      VARC_EPSA=_F(),
+                      VARC_IRRA=_F(),
+                      VARC_NEUT1=_F(),
+                      VARC_HYDR=_F(),
+                      AFFE=_F(MATER=MATER,
+                              TOUT='OUI'),
+                      VARC_M_ACIER=_F(),
+                      VARC_SECH=_F(),
+                      );
+
+  
+    #  USAGE DE LA MEMOIRE JEVEUX
+    #     - MEMOIRE DYNAMIQUE CONSOMMEE :        19.01 Mo (MAXIMUM ATTEINT :        22.43 Mo) 
+    #     - MEMOIRE UTILISEE            :         7.53 Mo (MAXIMUM ATTEINT :        18.05 Mo) 
+    #  USAGE DE LA MEMOIRE POUR LE PROCESSUS
+    #     - VmData :       145.74 Mo - VmSize :       246.20 Mo 
+
+    #  FIN COMMANDE NO : 0005   USER+SYST:        0.01s (SYST:        0.00s, ELAPS:        0.00s)
+    #  ------------------------------------------------------------------------------------------
+
+    #  ------------------------------------------------------------------------------------------ 
+    #  COMMANDE NO :  0006            CONCEPT DE TYPE : char_ther
+    #  -------------                  ----------------- 
+   CHT1=AFFE_CHAR_THER(INFO=1,
+                      FLUX_REP=_F(GROUP_MA='Press',
+                                  FLUN=0.10000000000000001),
+                      MODELE=MODT,
+                      );
+
+  
+    #  USAGE DE LA MEMOIRE JEVEUX
+    #     - MEMOIRE DYNAMIQUE CONSOMMEE :        19.03 Mo (MAXIMUM ATTEINT :        22.43 Mo) 
+    #     - MEMOIRE UTILISEE            :         7.53 Mo (MAXIMUM ATTEINT :        18.05 Mo) 
+    #  USAGE DE LA MEMOIRE POUR LE PROCESSUS
+    #     - VmData :       145.88 Mo - VmSize :       246.33 Mo 
+
+    #  FIN COMMANDE NO : 0006   USER+SYST:        0.00s (SYST:        0.00s, ELAPS:        0.01s)
+    #  ------------------------------------------------------------------------------------------
+
+    #  ------------------------------------------------------------------------------------------ 
+    #  COMMANDE NO :  0007            CONCEPT DE TYPE : char_cine_ther
+    #  -------------                  ----------------- 
+   CHT2=AFFE_CHAR_CINE(INFO=1,
+                      THER_IMPO=_F(GROUP_MA='Encast',
+                                   TEMP=0.0),
+                      MODELE=MODT,
+                      );
+
+  
+    #  USAGE DE LA MEMOIRE JEVEUX
+    #     - MEMOIRE DYNAMIQUE CONSOMMEE :        19.03 Mo (MAXIMUM ATTEINT :        22.43 Mo) 
+    #     - MEMOIRE UTILISEE            :         7.53 Mo (MAXIMUM ATTEINT :        18.05 Mo) 
+    #  USAGE DE LA MEMOIRE POUR LE PROCESSUS
+    #     - VmData :       145.88 Mo - VmSize :       246.33 Mo 
+
+    #  FIN COMMANDE NO : 0007   USER+SYST:        0.00s (SYST:        0.00s, ELAPS:        0.00s)
+    #  ------------------------------------------------------------------------------------------
+
+    #  ------------------------------------------------------------------------------------------ 
+    #  COMMANDE NO :  0008            CONCEPT DE TYPE : evol_ther
+    #  -------------                  ----------------- 
+   RESU=THER_LINEAIRE(INFO=2,
+                     EXCIT=(_F(CHARGE=CHT1),
+                            _F(CHARGE=CHT2)),
+                     SOLVEUR=_F(NMAX_ITER=-1,
+                                DERAFFINEMENT='ISOTROPE',
+                                ALGORITHME='CR',
+                                NB_NIVEAU=99,
+                                PRE_COND='HMG',
+                                LISSEUR='SOR',
+                                METHODE='PETSC',
+                                RESI_RELA=9.9999999999999995E-07,
+                                ITER_LISSEUR=1,
+                                RENUM='SANS',
+                                CYCLE='V'),
+                     PARM_THETA=0.56999999999999995,
+                     MODELE=MODT,
+                     CHAM_MATER=CHMAT,
+                     );
+
+ --- NOMBRE TOTAL DE NOEUDS :                  1331  DONT :                     0  NOEUDS "LAGRANGE"
+ --- NOMBRE TOTAL D'EQUATIONS :                  1331
+ --- TAILLE DU PROFIL MORSE DE LA TRIANGULAIRE SUPERIEURE (FORMAT SCR):        15561
+ --- DONC LA TAILLE DE LA MATRICE EST:
+ --- EN SYMETRIQUE     NNZ=        15561
+ --- EN NON SYMETRIQUE NNZ=        29791
+
+
+ *******************************************
+  CALCUL DE SECOND MEMBRE THERMIQUE: NXACMV
+
+  TYPESE/STYPSE        :                    0                         
+  INST                 :   0.00000000000000     
+  CALCUL LINEAIRE      : T
+  REASVT/REASVC        : T T
+  REASMT/REASRG/REASMS : F T F
+  VTEMP/VAPRIN/VAPRMO  :&&OP0025VAR_____        à Íœÿ  p¡Íœÿ  Õa    ®Gáz¼p@                
+
+ <FETI/VTCMBL> CHAM_NO NON ETENDU POUR FETI &&ASCAVC.0000001   
+ *******************************************
+  CALCUL DE SECOND MEMBRE THERMIQUE: VECHTH
+
+  TYPE DE CALCUL   :THER
+  LIGREL/MODELE    :MODT    .MODELE         
+  OBJ JEVEUX CHARGE:&&OP0025_INFCHA    .LCHA
+             INFOCH:&&OP0025_INFCHA    .INFC
+  NBRE DE CHARGES  :                    2
+  BOUCLE SUR LES CHARGES DE TYPE NEUMANN LIN
+  
+    CHARGE         :CHT1    
+      BOUCLE SUR LES TYPES DE CHARGES
+      K              :                    2
+      OPTION         :CHAR_THER_FLUN_R
+      LPAIN/LCHIN    :PFLUXNR  CHT1    .CHTH.FLURE     
+      LPAIN/LCHIN    :PGEOMER  MAIL    .COORDO         
+      LPAIN/LCHIN    :PTEMPSR  RESU    .CHTPS          
+TEMPS CPU/SYS ASSEMBLAGE V                :  0.0000D+00 0.0000D+00
+TEMPS CPU/SYS ASSEMBLAGE M                :  0.0000D+00 0.0000D+00
+ APPEL AU MECANISME DE LA LIBERATION MEMOIRE
+ >>>>>>>>>>>>>>>>>>>>>>>>size=           1
+   CHAMP    STOCKE   : TEMP           NUME_ORDRE:       0 INSTANT: 0.00000D+00
+NUMERO D'ORDRE:      0 INSTANT:   0.000E+00 DUREE MOYENNE:   1.700E-01
+#1 Resolution des systemes lineaires              CPU (USER+SYST/SYST/ELAPS):      0.15      0.04      0.26
+#2 Calculs elementaires et assemblages            CPU (USER+SYST/SYST/ELAPS):      0.03      0.00      0.03
+  
+    #  USAGE DE LA MEMOIRE JEVEUX
+    #     - MEMOIRE DYNAMIQUE CONSOMMEE :         7.81 Mo (MAXIMUM ATTEINT :        22.43 Mo) 
+    #     - MEMOIRE UTILISEE            :         7.53 Mo (MAXIMUM ATTEINT :        18.58 Mo) 
+    #  USAGE DE LA MEMOIRE POUR LE PROCESSUS
+    #     - VmData :       135.45 Mo - VmSize :       239.07 Mo 
+
+    #  FIN COMMANDE NO : 0008   USER+SYST:        0.18s (SYST:        0.04s, ELAPS:        0.30s)
+    #  ------------------------------------------------------------------------------------------
+
+   !-----------------------------------------------------------------------!
+   !   Liste des alarmes émises lors de l'exécution du calcul.             !
+   !                                                                       !
+   !   Les alarmes que vous avez choisies d'ignorer sont précédées de (*). !
+   !   Nombre d'occurrences pour chacune des alarmes :                     !
+   !          SUPERVIS_40          émise    1 fois                         !
+   !-----------------------------------------------------------------------!
+
+
+    #  ------------------------------------------------------------------------------------------ 
+    #  COMMANDE NO :  0009            CONCEPT DE TYPE : 
+    #  -------------                  ----------------- 
+   FIN(RETASSAGE='NON',
+      INFO_RESU='OUI',
+      FORMAT_HDF='NON',
+      UNITE=6,
+      );
+
+
+ ======>
+
+ STRUCTURE DU CONCEPT RESU     CALCULE POUR 1 NUMERO D'ORDRE
+
+ LISTE DES NOMS SYMBOLIQUES:
+ ! ---------- !----------------!
+ ! NUME_ORDRE !      TEMP      !
+ ! ---------- !----------------!
+ !          0 !     TEMP_R     !
+ ! ---------- !----------------!
+
+ LISTE DES NOMS DE VARIABLES D'ACCES:
+                                      INST             DE TYPE  R
+
+ LISTE DES NOMS DE PARAMETRES:
+ ! ---------- !----------------!----------------!----------------!----------------!----------------!----------------!----------------!----------------!
+ ! NUME_ORDRE !     MODELE     !    CHAMPMAT    !    CARAELEM    !     EXCIT      !   ITER_GLOB    !   ITER_LINE    !   PARM_THETA   !     DELTAT     !
+ ! ---------- !----------------!----------------!----------------!----------------!----------------!----------------!----------------!----------------!
+ !          0 !       K8       !       K8       !       K8       !      K24       !       I        !       I        !       R        !       R        !
+ ! ---------- !----------------!----------------!----------------!----------------!----------------!----------------!----------------!----------------!
+ ---------------------------------------------------------------------------
+ Concepts de la base: G
+    Nom       Type                 Taille (Mo)         Nombre      Nombre de
+                                                     d'objets       segments
+    TOTAL                                11.56            127            220
+  
+    MAIL       MAILLAGE_SDASTER           0.22             35             50
+    MATER      MATER_SDASTER              0.00              7              7
+    MODT       MODELE_SDASTER             0.07              7             12
+    CHMAT      CHAM_MATER                 0.00              5             10
+    CHT1       CHAR_THER                  0.01              7             12
+    CHT2       CHAR_CINE_THER             0.00              3              3
+    RESU       EVOL_THER                  0.07             20             29
+    &FOZERO                               0.00              2              2
+    &&_NUM_C                              0.00              1              1
+    &&SYS.KR                              0.04              1              1
+    &CATA.AC                              0.00              2              4
+    &CATA.CL                              0.27              1              3
+    &CATA.GD                              0.04              4             11
+    &CATA.ME                              0.08              2              4
+    &CATA.OP                              0.16              3             13
+    &CATA.PH                              0.00              1              1
+    &CATA.TE                             10.57             17             42
+    &CATA.TH                              0.00              2              4
+    &CATA.TM                              0.01              7             11
+ ---------------------------------------------------------------------------
+
+
+     FERMETURE DE LA BASE
+
+     NOM DE LA BASE                          :  GLOBALE
+     NOMBRE D'ENREGISTREMENTS UTILISES       :  21
+     NOMBRE D'ENREGISTREMENTS MAXIMUM        :  62914
+     LONGUEUR D'ENREGISTREMENT (OCTETS)      :  819200
+     NOMBRE TOTAL D'ENTREES/SORTIES          :  20
+     NOMBRE D'IDENTIFICATEURS UTILISES       :  238
+     TAILLE MAXIMUM DU REPERTOIRE            :  2000
+     POURCENTAGE D'UTILISATION DU REPERTOIRE :  11 %
+
+
+     FERMETURE DE LA BASE
+
+     NOM DE LA BASE                          :  VOLATILE
+     NOMBRE D'ENREGISTREMENTS UTILISES       :  4
+     NOMBRE D'ENREGISTREMENTS MAXIMUM        :  62914
+     LONGUEUR D'ENREGISTREMENT (OCTETS)      :  819200
+     NOMBRE TOTAL D'ENTREES/SORTIES          :  4
+     NOMBRE D'IDENTIFICATEURS UTILISES       :  423
+     TAILLE MAXIMUM DU REPERTOIRE            :  2000
+     POURCENTAGE D'UTILISATION DU REPERTOIRE :  21 %
+  
+   STATISTIQUES CONCERNANT L'ALLOCATION DYNAMIQUE :
+     TAILLE CUMULEE MAXIMUM                    22  Mo,
+     TAILLE CUMULEE LIBEREE                    31  Mo.
+     NOMBRE TOTAL D'ALLOCATIONS  :                 2492 .
+     NOMBRE TOTAL DE LIBERATIONS :                 2493 .
+                         1  APPELS AU MECANISME DE LIBERATION.
+     TAILLE MEMOIRE CUMULEE RECUPEREE :                   12  Mo.
+  
+ <I>       FIN D'EXECUTION LE : MA-23-MARS-2010 09:59:51
+  
+    #  USAGE DE LA MEMOIRE JEVEUX
+    #     - MEMOIRE DYNAMIQUE CONSOMMEE :         0.00 Mo (MAXIMUM ATTEINT :        22.43 Mo) 
+    #     - MEMOIRE UTILISEE            :         0.00 Mo (MAXIMUM ATTEINT :        18.58 Mo) 
+    #  USAGE DE LA MEMOIRE POUR LE PROCESSUS
+    #     - VmData :       127.46 Mo - VmSize :       231.08 Mo 
+
+    #  FIN COMMANDE NO : 0009   USER+SYST:        0.03s (SYST:        0.01s, ELAPS:        0.02s)
+    #  ------------------------------------------------------------------------------------------
+
+
+  <I> <INFORMATION TEMPS D'EXECUTION> (EN SECONDE)
+      TEMPS CPU TOTAL ..............          2.15
+      TEMPS CPU USER TOTAL .........          1.97
+      TEMPS CPU SYSTEME TOTAL ......          0.18
+      TEMPS CPU RESTANT ............        297.85
+
+Fin interpreteur Python
+EXECUTION_CODE_ASTER_EXIT_21250=0

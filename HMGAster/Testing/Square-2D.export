@@ -1,0 +1,43 @@
+P profastk ntardieu@saruman.giref.ulaval.ca:/home/mefpp_ntardieu/HMG_dev/HMGAster/Testing/Square-2D.astk
+P serveur saruman.giref.ulaval.ca
+P noeud saruman
+P username ntardieu
+P mclient saruman.giref.ulaval.ca
+P uclient ntardieu
+P version NEW9
+P lang fr
+P debug debug
+P mode interactif
+P ncpus 1
+P mpi_nbcpu 1
+P mpi_nbnoeud 1
+P classe 
+P depart 
+P distrib 
+P timeout 
+P exectool 
+P nomjob Square-2D
+P origine ASTK 1.7.1
+P display saruman.giref.ulaval.ca:0
+P srv_verb oui
+A args 
+A memjeveux 16.0
+P mem_aster 100.0
+A tpmax 300
+P memjob 131072
+P tpsjob 5
+P xterm /usr/bin/xterm -sb -si -geometry 220X40+0+0 -display saruman.giref.ulaval.ca:0
+P nbmaxnook 5
+P cpresok RESNOOK
+P facmtps 1
+P corefilesize unlimited
+R f90 /home/mefpp_ntardieu/HMG_dev/HMGAster/bibf90 D 0
+R capy /home/mefpp_ntardieu/HMG_dev/HMGAster/capy D 0
+F conf /home/mefpp_ntardieu/HMG_dev/HMGAster/config.txt D 0
+R f /home/mefpp_ntardieu/HMG_dev/HMGAster/F D 0
+F exec /tmp/aster.exe DR 0
+R cmde /tmp/commande DR 0
+P consbtc oui
+P soumbtc oui
+P actions make_exec
+P actions make_cmde

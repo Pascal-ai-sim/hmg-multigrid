@@ -1,0 +1,112 @@
+
+DEBUT(MEMOIRE=_F(DYNAMIQUE=1,),);
+
+#
+# LECTURE DU MAILLAGE ----------------------------------------------
+
+MAIL=LIRE_MAILLAGE(FORMAT='MED',);
+
+#MAIL=CREA_MAILLAGE(MAILLAGE=MAIL2,
+#                    LINE_QUAD=_F(TOUT='OUI',),);
+
+#MAIL2=LIRE_MAILLAGE(FORMAT='MED',);
+#MACR_ADAP_MAIL(MAILLAGE_N=MAIL2,
+#               MAILLAGE_NP1=CO('MAIL'),
+#               ADAPTATION='RAFFINEMENT_UNIFORME',);
+
+# DEFINITION DES CHARGEMENTS ET DU MATERIAU ------------------------
+
+MATA=DEFI_MATERIAU(THER_ORTH=_F(LAMBDA_L=1.,
+                                LAMBDA_T=1.,
+                                LAMBDA_N=1.,),);
+
+MATB=DEFI_MATERIAU(THER_ORTH=_F(LAMBDA_L=1.,
+                                LAMBDA_T=1.e-6,
+                                LAMBDA_N=1.e-6,),);
+
+MATER=DEFI_MATERIAU(ELAS=_F(E=180000.0,
+                            NU=0.3,
+                            RHO=7700.0,
+                            ALPHA=1.5e-05,),
+                    THER=_F(LAMBDA=15.0),
+                            );
+
+#
+# AFFECTATIONS: MATERIAU, MODELE, CHARGEMENT ----------------------
+
+CHMAT=AFFE_MATERIAU(MAILLAGE=MAIL,
+                    AFFE=(_F(GROUP_MA='MatA',
+                             MATER=MATA,),
+                          _F(GROUP_MA='MatB',
+                             MATER=MATB,),),);
+#CHMAT=AFFE_MATERIAU(MAILLAGE=MAIL,
+#                    AFFE=(_F(TOUT='OUI',
+#                             MATER=MATER,),
+#                          ),);
+
+MOTH=AFFE_MODELE(MAILLAGE=MAIL,
+                 AFFE=_F(TOUT='OUI',
+                         PHENOMENE='THERMIQUE',
+                         MODELISATION='PLAN',),);
+
+CHT1=AFFE_CHAR_THER(MODELE=MOTH,
+#                    FLUX_REP=(_F(GROUP_MA=('BordGauche',),
+#                                FLUN=0.,),
+#                              _F(GROUP_MA=('BordDroite',),
+#                                FLUN=1.,),)
+                    SOURCE=_F(GROUP_MA=('MatA','MatB',),
+                              SOUR=1.,),
+                              );
+
+CHT2=AFFE_CHAR_CINE(MODELE=MOTH,
+                    THER_IMPO=(
+#                               _F(GROUP_MA=('BordBas'),
+#                                 TEMP=0.,),
+#                               _F(GROUP_MA=('BordHaut',),
+#                                 TEMP=0.,),
+#                               _F(GROUP_MA=('BordGauche',),
+#                                 TEMP=0.,),
+                               _F(GROUP_MA=('BordDroite',),
+                                 TEMP=0.,),
+                                 ),);
+
+CHT3=AFFE_CHAR_THER(MODELE=MOTH,
+                    LIAISON_UNIF=_F(GROUP_MA='MatA',),);
+
+ESSAI=AFFE_CARA_ELEM(MODELE=MOTH,
+                     MASSIF=_F(GROUP_MA=('MatA','MatB',),
+                               ANGL_REP=(0.,0.,0.),),);
+
+#
+# RESOLUTION ------------------------------------------------------
+
+TEMPE=THER_LINEAIRE(MODELE=MOTH,
+                    CHAM_MATER=CHMAT,
+                    CARA_ELEM=ESSAI,
+                    SOLVEUR=_F(METHODE='PETSC',
+#                               ALGORITHME='CG',RENUM='SANS',
+#                               PRE_COND='SOR',#RESI_RELA=0.8,
+                               PRE_COND='HMG',LISSEUR='SOR',DERAFFINEMENT='ISOTROPE',ITER_LISSEUR=1,CYCLE='V',NB_NIVEAU=4,
+                               ),
+                    EXCIT=(_F(CHARGE=CHT1,),
+                           _F(CHARGE=CHT2,),
+#                           _F(CHARGE=CHT3,),
+                           ),
+                    INFO=2,);
+
+#TEMPE=CALC_ELEM(reuse=TEMPE,
+#                          OPTION=( 'FLUX_ELNO_TEMP',
+#                                   'FLUX_ELGA_TEMP',  ),
+#                    RESULTAT=TEMPE               )
+#
+#
+#TEMPE=CALC_NO(reuse=TEMPE,  OPTION='FLUX_NOEU_TEMP',
+#                    RESULTAT=TEMPE               )
+
+
+IMPR_RESU(FORMAT='MED',
+          RESU=_F(RESULTAT=TEMPE,
+#                  NOM_CHAM='FLUX_NOEU_TEMP'
+                  ),);
+
+FIN();

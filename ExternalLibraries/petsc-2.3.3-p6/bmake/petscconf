@@ -1,0 +1,2 @@
+PETSC_ARCH=linux-gnu-c-debug
+include ${PETSC_DIR}/bmake/linux-gnu-c-debug/petscconf

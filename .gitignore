@@ -37,5 +37,50 @@
 *.out
 *.app
 
-# debug information files
+# Debug information files
 *.dwo
+
+# Build artifacts
+build/
+bin/
+lib/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+DartTestfile.txt
+Makefile
+*.make
+install_manifest.txt
+
+# IDE files
+HMB_dev.*
+*.creator*
+.vscode/
+.idea/
+*.user
+
+# Temporary files
+*.tmp
+*.log
+*~
+.DS_Store
+*.swp
+*.swo
+
+# Documentation build
+Docs/
+doc/
+*.pdf
+
+# Test artifacts  
+Testing/Temporary/
+*.bak
+
+# Version control artifacts
+.hg*
+*.orig
+
+# Platform specific
+Thumbs.db
+*.directory

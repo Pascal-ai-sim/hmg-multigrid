@@ -1,0 +1,150 @@
+# Fichier de configuration destiné aux procédures de l'AGLA
+#
+# set VAL=`grep -v "#" config.txt | awk -F"|" '{if($1=="BIBL "){printf(" %s",$4)}}'`
+#
+# Les champs doivent être séparés par un | (le blanc est significatif)
+#                                           =========================
+# Un mot clé figure devant chaque ligne :
+#	     "BIBL ": librairie à utiliser lors de l'édition des liens
+#       "INCL ": include C à utiliser lors de la compilation
+#       "OPTC_D ": options du compilateur C en DEBUG
+#       "OPTC_O ": options du compilateur C en NODEBUG
+#       "OPTF_D ": options du compilateur Fortan en DEBUG
+#       "OPTF_O ": options du compilateur Fortan en NODEBUG
+#       "OPTL ": options du loader
+
+
+# ========================================================================================================
+#
+# MODIF : 22/09/2010 J-P.LEFEBVRE : portage sur Aster4 (Calibre6 cluster)
+#
+# ========================================================================================================
+ID_PERF        | id      | -     | ast4frt1
+#
+ENV_SH         | .profile | ?    | /aster/agla/tool/init_zmat.sh
+ENV_SH         | env      | -    | /aster/NEW10/profile.sh
+ENV_SH         | env      | -    | /aster/NEW10/impi.sh
+ENV_CSH        | .cshrc   | ?    | /aster/agla/tool/init_zmat.csh 
+ENV_CSH        | .cshrc   | ?    | /aster/agla/tool/init_intel-11.1.046.csh 
+ENV_CSH        | .cshrc   | ?    | /aster/NEW10/impi.csh
+#
+LIB            | ar      | ?     | /usr/bin/ar -rv
+#
+BIBL           | python | 2.4.5  | /usr/lib/python2.4/config/libpython2.4.a
+BIBL           | med    | 2.3.6  | /aster/public/med2.3.6-hdf5-1.6.9/lib/libmed.a
+BIBL           | hdf5   | 1.6.9  | /aster/public/hdf5-1.6.9/lib/libhdf5.a
+# --------------------------------------------------------------------------------------------------------------------------------------------
+BIBL           | hmg    |   ?    | /home/tardieu/HMG_dev/HMG/bin/libhmg.a -L/home/tardieu/HMG_dev/ExternalLibraries/VTK/bin -lvtkHybrid -lvtkRendering -lvtkGraphics -lvtkIO -lvtkImaging -lvtkFiltering -lvtkCommon -lvtksys -lvtkDICOMParser -lvtkpng -lvtktiff -lvtkzlib -lvtkjpeg -lvtkexpat -lvtkftgl -lvtkfreetype -lGL -lXt -lSM -lICE -lX11 -lXext -lvtkexoIIc -lvtkNetCDF -lvtkFiltering -lvtkGraphics -lvtkIO -lvtkRendering -lvtkHybrid
+# --------------------------------------------------------------------------------------------------------------------------------------------
+BIBL           | petsc  | 2.3.3  | -L/home/tardieu/HMG_dev/ExternalLibraries/petsc-2.3.3-p6/lib/linux-gnu-c-debug -lpetscsnes -lpetscksp -lpetscdm -lpetscmat -lpetscvec -lpetsc  
+BIBL           | mumps  | 4.9.2  | -L/aster/impi/MUMPS_4.9.2_scotch_5.1.11_esmumps/lib -lsmumps -lcmumps -ldmumps -lzmumps -lpord -lmumps_common -lpord 
+BIBL           | scotch | 5.1.11 | -L/aster/public/scotch_5.1.11_esmumps/lib -lesmumps -lscotch -lscotcherr -lscotcherrexit -lscotchmetis 
+BIBL           | math   | 10.2.1 | -L/logiciels/intel/Compiler/11.1/046/mkl/lib/em64t -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -lguide 
+BIBL           | metis  | 4.0    | /aster/public/metis-4.0/libmetis.a
+#
+#
+BIBL           | math    | ?     | -Wl,--start-group /logiciels/intel/Compiler/11.1/046/mkl/lib/em64t/libmkl_scalapack_lp64.a /logiciels/intel/Compiler/11.1/046/mkl/lib/em64t/libmkl_blacs_intelmpi_lp64.a -Wl,--end-group
+#
+BIBL           | gfortran | 4.3   | /usr/lib/gcc/x86_64-linux-gnu/4.3/libgfortran.a
+BIBL           | c++    | 4.3    | -L/usr/lib/gcc/x86_64-linux-gnu/4.3 -lstdc++ -lsupc++
+BIBL           | sys    | ?      | -Wl,--allow-multiple-definition -Wl,--export-dynamic -lieee -ldl -lutil -lm -L/usr/lib -lpthread -L/usr/lib -lz /logiciels/intel/Compiler/11.1/046/lib/intel64/libguide.a -L/usr/lib -lpthread
+# 
+BIBL           | mpi     | 2     | /home/logiciels/impi/lib64/libmpi.a
+    
+#
+DEFS           | define  | ?     | _USE_MPI
+#
+NOBUILD        | option  | ?     |  
+#
+PYTHON         | python  | 2.4   | /usr/bin/python
+#
+# --------------------------------------------------------------------------------------------------------------------------------------------
+INCLF90        | hmg    |   ?    | -I/home/tardieu/HMG_dev/HMG/
+# --------------------------------------------------------------------------------------------------------------------------------------------
+INCL           | aster  | -     | -I/aster/NEW10/bibc/include
+INCL           | python | 2.4.5 | -I/usr/include/python2.4 
+INCL           | numpy  | 1.3.0 | -I/usr/lib/python2.4/site-packages/numpy/core/include
+INCL           | hdf5   | 1.6.9 | -I/aster/public/hdf5-1.6.9/include 
+INCL           | scotch | 5.1.11 | -I/aster/public/scotch_5.1.11_esmumps/include
+INCLF90        | mumps  | 4.9.2 | -I/aster/v10/NEW10/bibf90/include_mumps-4.9.2_mpi
+INCLF90        | petsc  | 2.3.3 | -I/aster/public/petsc-2.3.3-p8 -I/aster/public/petsc-2.3.3-p8/include 
+INCLF90        | petsc  | 2.3.3 | -I/aster/public/petsc-2.3.3-p8/bmake/linux-gnu-c-opt
+#
+LINK           | link    | ?     | /logiciels/impi/bin64/mpiifort
+OPTL           | link    | ?     | -nofor_main -openmp
+#
+CC             | cc      | 11.1  | /logiciels/impi/bin64/mpiicc 
+OPTC_D         | cc      | 11.1  | -v -c -g  -traceback -DLINUX64 -D_USE_MPI -D_USE_MPI_FETI -D_USE_MPI_MUMPS -D_USE_OPENMP -D_NO_EXPIR -openmp -DOMP -D_DISABLE_MATHLIB_FPE -D_SDVERI
+OPTC_O         | cc      | 11.1  | -v -c -O3 -traceback -DLINUX64 -D_USE_MPI -D_USE_MPI_FETI -D_USE_MPI_MUMPS -D_USE_OPENMP -D_NO_EXPIR -openmp -DOMP -D_DISABLE_MATHLIB_FPE -D_SDVERI
+#
+F77            | f77     | ?     | /logiciels/impi/bin64/mpiifort
+OPTF_D         | f77     | 11.1  | -v -c -g  -openmp -i8 -r8 -fpe0 -traceback
+OPTF_O         | f77     | 11.1  | -v -c -O2 -openmp -i8 -r8 -fpe0 -traceback
+#
+F90            | f90     | ?     | /logiciels/impi/bin64/mpiifort
+OPTF90_D       | f90     | 11.1  | -v -c -g  -openmp -i8 -r8 -fpe0 -traceback -align sequence -D_USE_MPI -D_USE_INTEL_IFORT -D_HAVE_MUMPS -D_USE_MPI_FETI -D_HAVE_PETSC
+OPTF90_O       | f90     | 11.1  | -v -c -O2 -openmp -i8 -r8 -fpe0 -traceback -align sequence -D_USE_MPI -D_USE_INTEL_IFORT -D_HAVE_MUMPS -D_USE_MPI_FETI -D_HAVE_PETSC 
+#
+G77_AGLA       | g77     | ?     | unused
+#
+SRCFOR        | src  | 11-2004 | bibfor
+SRCF90        | src  | 11-2004 | bibf90
+SRCFERM       | src  | 11-2004 | fermetur
+SRCC          | src  | 11-2004 | bibc
+SRCPY         | src  | 11-2004 | bibpyt
+SRCCATA       | src  | 11-2004 | catalo
+SRCCAPY       | src  | 11-2004 | catapy
+SRCTEST       | src  | 11-2004 | astest
+SRCMAT        | src  | 11-2004 | materiau
+SRCHIST       | src  | 11-2004 | histor
+#
+MAKE          | build   | -     | nodebug 
+BIN_NODBG       | bin  | 10-2007 | asteru
+BIN_DBG         | bin  | 10-2007 | asterd
+BINCMDE         | bin  | 10-2007 | commande
+BINELE          | bin  | 10-2007 | elements
+BINPICKLED      | bin  | 10-2007 | cata_ele.pickled
+BINLIB_NODBG    | bin  | 10-2007 | lib/libaster.a
+BINLIB_DBG      | bin  | 10-2007 | lib/libasterd.a
+BINSHLIB_NODBG  | bin  | 10-2007 | lib/libaster.so
+BINSHLIB_DBG    | bin  | 10-2007 | lib/libasterd.so
+BINLIBF_NODBG   | bin  | 10-2007 | lib/libferm.a
+BINLIBF_DBG     | bin  | 10-2007 | lib/libfermd.a
+BINSHLIBF_NODBG | bin  | 10-2007 | lib/libferm.so
+BINSHLIBF_DBG   | bin  | 10-2007 | lib/libfermd.so
+BINOBJ_NODBG    | bin  | 10-2007 | obj/aster
+BINOBJF_NODBG   | bin  | 10-2007 | obj/ferm
+BINOBJ_DBG      | bin  | 10-2007 | obj/asterd
+BINOBJF_DBG     | bin  | 10-2007 | obj/fermd
+#
+REPPY  | exec | 11-2004 | Eficas
+ARGPYT | exec | 03-2002 | Execution/E_SUPERV.py
+ARGEXE | exec | 03-2002 | -eficas_path ./Eficas
+#
+MAKE_SURCH_OFFI | build | 11-2004 | Lecture_Cata_Ele/make_surch_offi.py
+MAKE_CAPY_OFFI  | build | 11-2004 | Lecture_Cata_Ele/make_capy_offi.py
+#
+REPOUT | exec | 03-06 | /aster/outils
+REPMAT | exec | 03-06 | /aster/v10/NEW10/materiau
+REPDEX | exec | 03-06 | /aster/v10/NEW10/datg
+#
+SUPERV | exec | 03-2002 | Build
+SUPERV | exec | 03-2002 | Execution
+SUPERV | exec | 03-2002 | Noyau
+SUPERV | exec | 03-2002 | Validation
+SUPERV | exec | 03-2002 | Accas
+SUPERV | exec | 03-2002 | Macro
+SUPERV | exec | 03-2002 | Utilitai
+SUPERV | exec | 01-2003 | Stanley
+SUPERV | exec | 05-2004 | Outils
+SUPERV | exec | 09-2006 | Messages
+SUPERV | exec | 12-2006 | Meidee
+SUPERV | exec | 01-2007 | SD
+SUPERV | exec | 09-2007 | Intranet
+SUPERV | exec | 06-2008 | Comportement
+SUPERV | exec | 11-2009 | Cata_Utils
+SUPERV | exec | 12-2009 | Miss
+SUPERV | exec | 12-2010 | Calc_essai
+#
+GZIP | tool | ? | gzip
+

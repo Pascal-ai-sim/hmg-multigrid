@@ -1,0 +1,17 @@
+ALL: lib 
+
+CFLAGS    =
+FFLAGS    =
+CPPFLAGS  =
+SOURCEC	  = plog.c plogmpe.c
+SOURCEF	  =
+SOURCEH	  = plog.h ../../../include/petsclog.h
+OBJSC	  = ${SOURCEC:.c=.o}
+OBJSF	  =
+MANSEC	  = Profiling
+LIBBASE	  = libpetsc
+DIRS	  = utils
+LOCDIR	  = src/sys/plog/
+
+include ${PETSC_DIR}/bmake/common/base
+include ${PETSC_DIR}/bmake/common/test

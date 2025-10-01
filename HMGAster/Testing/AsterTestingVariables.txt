@@ -1,0 +1,7 @@
+@USERNAME@=pabhhhh
+@MACHINENAME@=claut682
+@DOMAINNAME@=der.edf.fr
+@HMGROOTDIR@=/local00/tardieu/HMG_dev
+@HMGASTERROOTDIR@=/local00/tardieu/HMG_dev/HMGAster
+@HMGTESTDATADIR@=/local00/tardieu/HMG_dev/HMGTestData
+@ASTERROOTDIR@=/local00/aster_gfortran_mpi

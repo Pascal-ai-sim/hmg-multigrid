@@ -1,0 +1,50 @@
+DEBUT(MEMOIRE=_F(DYNAMIQUE=1))
+
+MAIL=LIRE_MAILLAGE(FORMAT='MED');
+
+MATER=DEFI_MATERIAU(ELAS=_F(E=180000.0,
+                            NU=0.3,
+                            RHO=7700.0,
+                            ALPHA=1.5e-05,),);
+
+MODM=AFFE_MODELE(MAILLAGE=MAIL,
+                 AFFE=_F(TOUT='OUI',
+                         PHENOMENE='MECANIQUE',
+                         MODELISATION='3D',),);
+
+CHMAT=AFFE_MATERIAU(MAILLAGE=MAIL,
+                    AFFE=_F(TOUT='OUI',
+                            MATER=MATER,),);
+
+CH1=AFFE_CHAR_MECA(MODELE=MODM,
+                   PRES_REP=_F(GROUP_MA='Press',
+                               PRES=2000.0,),);
+
+CH2=AFFE_CHAR_CINE(MODELE=MODM,
+                  MECA_IMPO=_F(GROUP_MA='BloqBas',
+                               DX=0.0,
+                               DY=0.0,
+                               DZ=0,),);
+
+CH3=AFFE_CHAR_MECA(MODELE=MODM,
+                  DDL_IMPO=_F(GROUP_MA='BloqBas',
+                               DX=0.0,
+                               DY=0.0,
+                               DZ=0,),);
+
+
+RESU=MECA_STATIQUE(MODELE=MODM,
+                   CHAM_MATER=CHMAT,
+                   SOLVEUR=_F(
+                              METHODE='PETSC',RENUM='SANS',
+                                PRE_COND='HMG',LISSEUR='BLOCJACOBI', ITER_LISSEUR=3,NB_NIVEAU=2,
+                              ),
+                   EXCIT=(_F(CHARGE=CH1,),
+                          _F(CHARGE=CH2,),
+                          ),
+                   INFO=2,);
+
+
+
+
+FIN();

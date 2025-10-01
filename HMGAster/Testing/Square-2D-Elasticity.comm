@@ -1,0 +1,117 @@
+
+DEBUT(MEMOIRE=_F(DYNAMIQUE=1,),);
+
+#
+# LECTURE DU MAILLAGE ----------------------------------------------
+
+MAIL=LIRE_MAILLAGE(FORMAT='MED',);
+
+MAIL=MODI_MAILLAGE(reuse =MAIL,
+                   MAILLAGE=MAIL,
+                   ORIE_PEAU_2D=_F(GROUP_MA=('BordGauche','BordDroite',),),);
+
+#
+# DEFINITION DES CHARGEMENTS ET DU MATERIAU ------------------------
+
+EL=4.E10
+ET=2.1E11
+EN=2.1E11
+GLT=0.45E10
+GTN=0.35E10
+GLN=0.45E10
+NULT=0.01
+NULN=0.01
+NUTN=0.075
+
+ACIER1=DEFI_MATERIAU(   ELAS_ORTH=_F( E_L   = EL,
+                                     E_T   = ET,
+                                     E_N   = EN,
+                                     G_LT  = GLT,
+                                     G_TN  = GTN,
+                                     G_LN  = GLN,
+                                     NU_LT = NULT,
+                                     NU_LN = NULN,
+                                     NU_TN = NUTN,
+                                     )
+                    )
+
+
+
+EL=4.E10
+ET=EL
+EN=EL
+GLT=0.45E10
+GTN=GLT
+GLN=GLT
+NULT=0.01
+NULN=NULT
+NUTN=NULT
+
+ACIER2=DEFI_MATERIAU(   ELAS_ORTH=_F( E_L   = EL,
+                                     E_T   = ET,
+                                     E_N   = EN,
+                                     G_LT  = GLT,
+                                     G_TN  = GTN,
+                                     G_LN  = GLN,
+                                     NU_LT = NULT,
+                                     NU_LN = NULN,
+                                     NU_TN = NUTN,
+                                     )
+                    )
+
+#
+# AFFECTATIONS: MATERIAU, MODELE, CHARGEMENT ----------------------
+
+CHMAT=AFFE_MATERIAU(MAILLAGE=MAIL,
+                    AFFE=(_F(GROUP_MA='MatA',
+                             MATER=ACIER1,),
+                          _F(GROUP_MA='MatB',
+                             MATER=ACIER2,),),);
+
+MOTH=AFFE_MODELE(MAILLAGE=MAIL,
+                 AFFE=_F(TOUT='OUI',
+                         PHENOMENE='MECANIQUE',
+                         MODELISATION='D_PLAN',),);
+
+CHT1=AFFE_CHAR_MECA(MODELE=MOTH,
+                    PRES_REP=(_F(GROUP_MA=('BordGauche',),
+                                PRES=1.e8,),
+                              _F(GROUP_MA=('BordDroite',),
+                                PRES=1.e6,),)
+                              );
+
+CHT2=AFFE_CHAR_CINE(MODELE=MOTH,
+                    MECA_IMPO=(_F(GROUP_MA=('BordBas'),
+                                 DX=0.,DY=0.,),
+                               _F(GROUP_MA=('BordHaut',),
+                                 DX=0.,DY=0.,),
+#                               _F(GROUP_MA=('BordGauche',),
+#                                 DX=0.,DY=0.,),
+#                               _F(GROUP_MA=('BordDroite',),
+#                                 DX=0.,DY=0.,),
+                                 ),);
+
+ESSAI=AFFE_CARA_ELEM(MODELE=MOTH,
+                     MASSIF=_F(GROUP_MA=('MatA','MatB',),
+                               ANGL_REP=(0.,0.,),),);
+
+#
+# RESOLUTION ------------------------------------------------------
+
+DEPL=MECA_STATIQUE(MODELE=MOTH,
+                    CHAM_MATER=CHMAT,
+                    CARA_ELEM=ESSAI,
+                    SOLVEUR=_F(METHODE='PETSC',RENUM='SANS',
+                               ALGORITHME='CR',
+                               PRE_COND='HMG',LISSEUR='BLOCJACOBI',
+                               ),
+                    EXCIT=(_F(CHARGE=CHT1,),
+                           _F(CHARGE=CHT2,),),
+                    INFO=2,);
+
+IMPR_RESU(FORMAT='GMSH',
+          RESU=_F(RESULTAT=DEPL,),);
+
+FIN();
+
+

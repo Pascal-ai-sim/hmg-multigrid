@@ -1,0 +1,25 @@
+SHELL     = /bin/sh
+COMMLIB   = MPI
+SENDIS    = -DSndIsLocBlk
+WHATMPI      = -DUseMpi2
+DEBUGLVL  = -DBlacsDebugLvl=1
+BLACSdir  = /home/home3/tardieu/HMG_dev/ExternalLibraries/petsc-2.3.3-p6/externalpackages/blacs-dev
+BLACSLIB  = /home/home3/tardieu/HMG_dev/ExternalLibraries/petsc-2.3.3-p6/externalpackages/blacs-dev/linux-gnu-c-debug/libblacs.a
+MPIINCdir = /logiciels/impi/intel64/include
+MPILIB    = 
+SYSINC    = -I$(MPIINCdir)
+BTLIBS    = $(BLACSLIB)  $(MPILIB) 
+INTFACE   = -DAdd_
+DEFS1     = -DSYSINC $(SYSINC) $(INTFACE) $(DEFBSTOP) $(DEFCOMBTOP) $(DEBUGLVL)
+BLACSDEFS = $(DEFS1) $(SENDIS) $(BUFF) $(TRANSCOMM) $(WHATMPI) $(SYSERRORS)
+F77       = /logiciels/impi/bin64/mpiifort
+F77FLAGS  =  -fPIC -g  
+F77LOADER = /logiciels/impi/bin64/mpiifort
+F77LOADFLAGS =  -fPIC -g  
+CC          = /logiciels/impi/bin64/mpiicc
+CCFLAGS     =  -fPIC -g 
+CCLOADER    = /logiciels/impi/bin64/mpiicc
+CCLOADFLAGS =    -fPIC -g 
+ARCH        = /usr/bin/ar
+ARCHFLAGS   = cr
+RANLIB      = /usr/bin/ranlib

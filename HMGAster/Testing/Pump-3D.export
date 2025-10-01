@@ -1,0 +1,39 @@
+P profastk ntardieu@saruman.giref.ulaval.ca:/home/mefpp_ntardieu/HMG_dev/HMGAster/Testing/Pump-3D.astk
+P serveur saruman.giref.ulaval.ca
+P noeud saruman
+P username ntardieu
+P mclient saruman.giref.ulaval.ca
+P uclient ntardieu
+P version NEW9
+P lang fr
+P debug debug
+P mode interactif
+P ncpus 1
+P mpi_nbcpu 1
+P mpi_nbnoeud 1
+P classe 
+P depart 
+P nomjob Pump-3D
+P origine ASTK 1.6.2
+P display saruman.giref.ulaval.ca:0
+P srv_verb oui
+A args 
+A memjeveux 16.0
+P mem_aster 100.0
+A tpmax 300
+P memjob 131072
+P tpsjob 5
+P xterm /usr/bin/xterm -sb -si -geometry 220X40+0+0 -display saruman.giref.ulaval.ca:0
+P nbmaxnook 5
+P cpresok RESNOOK
+P facmtps 1
+P corefilesize unlimited
+F conf /home/mefpp_ntardieu/HMG_dev/HMGAster/config.txt D 0
+F exec /tmp/aster.exe D 0
+R cmde /tmp/commande D 0
+F comm /home/mefpp_ntardieu/HMG_dev/HMGAster/Testing/Pump-3D-Elasticity.comm D 1
+F mmed /home/mefpp_ntardieu/HMG_dev/HMGTestData/Pump-3D.med D 20
+F mess /home/mefpp_ntardieu/HMG_dev/HMGAster/Testing/Pump-3D.mess R 6
+P consbtc oui
+P soumbtc oui
+P actions make_etude

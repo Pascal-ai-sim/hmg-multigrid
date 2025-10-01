@@ -1,0 +1,42 @@
+P profastk pabhhhh@claut682.der.edf.fr:/local00/tardieu/HMG_dev/HMGAster/Testing/Head-3D.astk
+P serveur claut682.der.edf.fr
+P noeud claut682
+P username pabhhhh
+P mclient claut682.der.edf.fr
+P uclient pabhhhh
+P version STA10.0
+P lang en
+P debug debug
+P mode interactif
+P ncpus 1
+P mpi_nbcpu 1
+P mpi_nbnoeud 1
+P classe 
+P depart 
+P nomjob Head-3D
+P origine ASTK 1.6.1
+P display claut682.der.edf.fr:0.0
+A args 
+A memjeveux 16.0
+P mem_aster 100.0
+A tpmax 300
+P memjob 131072
+P tpsjob 5
+P nbmaxnook 5
+P cpresok RESNOOK
+P facmtps 1
+P corefilesize unlimited
+R f /local00/tardieu/HMG_dev/HMGAster/F D 0
+R f90 /local00/tardieu/HMG_dev/HMGAster/bibf90 D 0
+R capy /local00/tardieu/HMG_dev/HMGAster/capy D 0
+R conf /local00/tardieu/HMG_dev/HMGAster/config.txt D 0
+F exec /tmp/aster.exe DR 0
+R cmde /tmp/commande DR 0
+F comm /local00/tardieu/HMG_dev/HMGAster/Testing/Head-3D-Elasticity.comm D 1
+F mmed /local00/tardieu/HMG_dev/HMGTestData/Head-3D.med D 20
+F mess /local00/tardieu/HMG_dev/HMGAster/Testing/Head-3D.mess R 6
+P consbtc oui
+P soumbtc oui
+P actions make_exec
+P actions make_cmde
+P actions make_etude

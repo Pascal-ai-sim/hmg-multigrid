@@ -1,0 +1,346 @@
+      SUBROUTINE copieMaillageDansHMG ( inputDataPointer, NOMA,
+     &                    COORDO,CONNEX, POINT, TYPMA, ierr )
+C-----------------------------------------------------------------------
+C     TRANSFERT DU MAILLAGE DE CODE_ASTER VERS HMG
+C
+C-----------------------------------------------------------------------
+C     ENTREE:
+C       inputDataPointer : POINTEUR VERS LA SD HMG
+C       NOMA   : NOM DU MAILLAGE
+C       COORDO : VECTEUR DES COORDONNEES DES NOEUDS
+C       CONNEX : CONNECTIVITES
+C       POINT  : VECTEUR POINTEUR DES CONNECTIVITES (LONGUEURS CUMULEES)
+C       TYPMA  : VECTEUR TYPES DES MAILLES
+C
+C     SORTIE:
+C       ierr   : CODE RETOUR
+C-----------------------------------------------------------------------
+C
+      IMPLICIT NONE
+C
+C 0.1. ==> ARGUMENTS
+C
+      CHARACTER*8   NOMA
+      REAL*8        COORDO(*)
+      INTEGER       CONNEX(*), TYPMA(*), POINT(*)
+      INTEGER*4     ierr
+C
+#ifdef _HAVE_PETSC
+
+C================================================================
+C INCLUDE POUR HMG
+#include "include/finclude/petsc.h"
+#include "include/finclude/petscvec.h"
+#include "include/finclude/petscmat.h"
+#include "include/finclude/petscksp.h"
+#include "include/finclude/petscpc.h"
+#include "hmgExternalAPI_f.h"
+C================================================================
+      hmgInputDataPointer   inputDataPointer
+C 0.2. ==> COMMUNS
+C
+C     ----------- COMMUNS NORMALISES  JEVEUX  --------------------------
+      INTEGER ZI
+      CHARACTER*8  ZK8
+      CHARACTER*16 ZK16
+      CHARACTER*24 ZK24
+      CHARACTER*32 ZK32
+      CHARACTER*80 ZK80
+      REAL*8 ZR
+      COMMON /RVARJE/ZR(1)
+      COMMON /IVARJE/ZI(1)
+      COMMON /KVARJE/ZK8(1),ZK16(1),ZK24(1),ZK32(1),ZK80(1)
+      CHARACTER*32       JEXNOM
+      INTEGER*4 ZI4
+      COMMON /I4VAJE/ZI4(1)
+C     -----  FIN  COMMUNS NORMALISES  JEVEUX --------------------------
+C
+C 0.3. ==> VARIABLES LOCALES
+C
+      INTEGER EDFUIN
+      PARAMETER (EDFUIN=0)
+      INTEGER EDMAIL
+      PARAMETER (EDMAIL=0)
+      INTEGER EDNODA
+      PARAMETER (EDNODA=0)
+      INTEGER NTYMAX
+      PARAMETER (NTYMAX = 56)
+      INTEGER NNOMAX
+      PARAMETER (NNOMAX=27)
+C
+      INTEGER NDIM, NBTYP
+      INTEGER MODNUM(NTYMAX), NUANOM(NTYMAX,NNOMAX)
+C
+      COMPLEX CBID
+C
+      CHARACTER*6 NOMPRO
+      PARAMETER ( NOMPRO = 'HMGMAI' )
+C
+      INTEGER CODRET, NBMAI, JCOOR, JCONX, JPOIN, JTYPM
+      INTEGER IPOIN, ITYP, LETYPE, JNUMNO
+      INTEGER INO,ITR7,ITR6,IQU9,IQU8,IHE27,IHE20,ISE2,ISE4
+      INTEGER IMA, IER, NBNOE
+      INTEGER IDELEM, I, TYP, K
+      INTEGER IFM, NIVINF,IRET,JNOMAI,JNONOE, JNUMEL
+C
+      INTEGER JNUMMA(NTYMAX), JCNXMA(NTYMAX)
+      INTEGER NNOTYP(NTYMAX)
+      INTEGER NUMNOA(NTYMAX,NNOMAX)
+C
+      INTEGER*4 NMATYP(NTYMAX)
+      INTEGER*4 TYPHMG(NTYMAX)
+C
+      CHARACTER*8 SAUX08,NTYP,K8BID
+      CHARACTER*8 NOMTYP(NTYMAX)
+      CHARACTER*1 K1BID
+C
+      LOGICAL LNOCEN
+C====
+C 1. PREALABLES
+C====
+C
+      CALL JEMARQ()
+C
+      CALL INFNIV ( IFM, NIVINF )
+
+C
+C 1.1. ==> . RECUPERATION DES NB/NOMS/NBNO/NBITEM DES TYPES DE MAILLES
+C            DANS CATALOGUE
+C          . RECUPERATION DES TYPES GEOMETRIE CORRESPONDANT POUR HMG
+C          . VERIF COHERENCE AVEC LE CATALOGUE
+C
+      CALL lireConversionAsterHMG ( NBTYP, NOMTYP,
+     &                              NNOTYP, TYPHMG,
+     &                              MODNUM, NUANOM, NUMNOA )
+
+
+
+C====
+C 1.1 RECUPERATION DES INFORMATIONS SUR LE MAILLAGE
+C====
+C
+C     --- RECUPERATION DE LA DIMENSION DU PROBLEME
+      CALL DISMOI('F','DIM_GEOM',NOMA,'MAILLAGE',NDIM,K8BID,IER)
+C
+C     --- RECUPERATION DU NOMBRE DE MAILLES
+      CALL JELIRA ( NOMA//'.NOMMAI', 'NOMMAX', NBMAI, K1BID )
+C
+C     --- NBNOE = NOMBRE DE NOEUDS DU MAILLAGE (RECUPERATION VALEUR)
+      CALL DISMOI('F','NB_NO_MAILLA',NOMA,'MAILLAGE',NBNOE,K8BID,IER)
+C
+C     --- DESTRUCTION PUIS ALLOCATION DE ZONES DE TRAVAIL
+      CALL JEEXIN(NOMPRO//'.NOMMAI',IRET)
+      IF(IRET.NE.0) CALL JEDETR(NOMPRO//'.NOMMAI')
+      CALL JEEXIN(NOMPRO//'.NOMNOE',IRET)
+      IF(IRET.NE.0) CALL JEDETR(NOMPRO//'.NOMNOE')
+      CALL WKVECT(NOMPRO//'.NOMMAI','V V K8',NBMAI,JNOMAI)
+      CALL WKVECT(NOMPRO//'.NOMNOE','V V K8',NBNOE,JNONOE)
+
+
+C
+C====
+C 2. PREPARATION DES TABLEAUX PAR TYPE DE MAILLE
+C====
+C
+C 2.1. ==> DECOMPTE DU NOMBRE DE MAILLES PAR TYPE
+C          EN FAIT, ON VEUT JUSTE SAVOIR S'IL Y EN A OU PAS.
+C
+      DO 211 , ITYP = 1 , NTYMAX
+        NMATYP(ITYP) = 0
+  211 CONTINUE
+C
+      DO 212 , IMA = 1, NBMAI
+        NMATYP(TYPMA(IMA)) = NMATYP(TYPMA(IMA)) + 1
+  212 CONTINUE
+C
+C     ON TRAITE LES TRIA7,QUAD9,HEXA27 EN OUBLIANT LES NOEUDS DU CENTRE
+C     ET LES SEG4 EN OUBLIANT LES 2 NOEUDS CENTRAUX
+C     - TRIA7
+      LNOCEN=.FALSE.
+      CALL JENONU(JEXNOM('&CATA.TM.NOMTM','TRIA7'),ITR7)
+      CALL JENONU(JEXNOM('&CATA.TM.NOMTM','TRIA6'),ITR6)
+      IF ( NMATYP(ITR7).NE.0)THEN
+         NMATYP(ITR6)=NMATYP(ITR6)+NMATYP(ITR7)
+         NMATYP(ITR7)=0
+         LNOCEN=.TRUE.
+      ENDIF
+C     - QUAD9
+      CALL JENONU(JEXNOM('&CATA.TM.NOMTM','QUAD9'),IQU9)
+      CALL JENONU(JEXNOM('&CATA.TM.NOMTM','QUAD8'),IQU8)
+      IF ( NMATYP(IQU9).NE.0)THEN
+         NMATYP(IQU8)=NMATYP(IQU8)+NMATYP(IQU9)
+         NMATYP(IQU9)=0
+         LNOCEN=.TRUE.
+      ENDIF
+C     - HEXA27JNUMMA
+      CALL JENONU(JEXNOM('&CATA.TM.NOMTM','HEXA27'),IHE27)
+      CALL JENONU(JEXNOM('&CATA.TM.NOMTM','HEXA20'),IHE20)
+      IF ( NMATYP(IHE27).NE.0)THEN
+         NMATYP(IHE20)=NMATYP(IHE20)+NMATYP(IHE27)
+         NMATYP(IHE27)=0
+         LNOCEN=.TRUE.
+      ENDIF
+C     - SEG4
+      CALL JENONU(JEXNOM('&CATA.TM.NOMTM','SEG4'),ISE4)
+      CALL JENONU(JEXNOM('&CATA.TM.NOMTM','SEG2'),ISE2)
+      IF ( NMATYP(ISE4).NE.0)THEN
+         NMATYP(ISE2)=NMATYP(ISE2)+NMATYP(ISE4)
+         NMATYP(ISE4)=0
+         LNOCEN=.TRUE.
+      ENDIF
+      IF(LNOCEN)THEN
+        CALL U2MESS('A','PREPOST_86')
+      ENDIF
+
+C 2.2. ==> ON VERIFIE QUE L'ON SAIT ECRIRE LES MAILLES PRESENTES DANS
+C          LE MAILLAGE
+C
+      DO 22 , ITYP = 1, NTYMAX
+C
+        IF ( NMATYP(ITYP).NE.0 ) THEN
+          IF ( TYPHMG(ITYP).EQ.0 ) THEN
+             CALL U2MESK('F','PREPOST2_93',1,NOMTYP(ITYP))
+          ENDIF
+        ENDIF
+C
+ 22   CONTINUE
+C
+C 2.3. ==> CREATION DE PLUSIEURS VECTEURS PAR TYPE DE MAILLE PRESENT :
+C           +  UN VECTEUR CONTENANT LES NUMEROS DES MAILLES/TYPE
+C           +  UN VECTEUR CONTENANT LA CONNECTIVITE DES MAILLE/TYPE
+C              (CONNECTIVITE = NOEUDS + UNE VALEUR BIDON(0) SI BESOIN)
+C
+      DO 23 , ITYP = 1, NTYMAX
+C
+        IF ( NMATYP(ITYP).NE.0 ) THEN
+C
+          CALL WKVECT('&&'//NOMPRO//'.NUM.'//NOMTYP(ITYP),'V V I',
+     &                 NMATYP(ITYP),JNUMMA(ITYP))
+          CALL WKVECT('&&'//NOMPRO//'.CNX.'//NOMTYP(ITYP),'V V S',
+     &                 NNOTYP(ITYP)*NMATYP(ITYP),JCNXMA(ITYP))
+C
+        ENDIF
+C
+ 23   CONTINUE
+C
+C 2.4. ==> ON PARCOURT TOUTES LES MAILLES. POUR CHACUNE D'ELLES, ON
+C          STOCKE SON NOM, SON NUMERO, SA CONNECTIVITE
+C          LA CONNECTIVITE EST FOURNIE EN STOCKANT TOUS LES NOEUDS A
+C          LA SUITE POUR UNE MAILLE DONNEE.
+C          C'EST CE QU'ON APPELLE LE MODE ENTRELACE DANS MED
+C          A LA FIN DE CETTE PHASE, NMATYP CONTIENT LE NOMBRE DE MAILLES
+C          POUR CHAQUE TYPE
+C
+      DO 241 , ITYP = 1 , NTYMAX
+        NMATYP(ITYP) = 0
+  241 CONTINUE
+C
+      DO 242 , IMA = 1, NBMAI
+C
+        ITYP   = TYPMA(IMA)
+C       ON TRAITE LES TRIA7, QUAD9, HEXA27 EN OUBLIANT
+C       LES NOEUDS DU CENTRE ET LES SEG4 EN OUBLIANT
+C       LES 2 NOEUDS CENTRAUX:
+        IF(ITYP.EQ.ITR7)ITYP=ITR6
+        IF(ITYP.EQ.IQU9)ITYP=IQU8
+        IF(ITYP.EQ.IHE27)ITYP=IHE20
+        IF(ITYP.EQ.ISE4)ITYP=ISE2
+        IPOIN  = POINT(IMA)
+        NMATYP(ITYP) = NMATYP(ITYP) + 1
+C       NUMERO ASTER DE LA MAILLE DE TYPE ITYP DANS VECT NUM MAILLES
+        ZI(JNUMMA(ITYP)-1+NMATYP(ITYP))  = IMA
+C       CONNECTIVITE DE LA MAILLE TYPE ITYP DANS VECT CNX:
+C       ATTENTION : LA CONNECTIVITE DE HMG COMMENCE A 0 (D'OU LE -1
+C       DANS LA COPIE DE LA CONNECTIVITE
+C       I) POUR LES TYPES DE MAILLE DONT LA NUMEROTATION DES NOEUDS
+C          ENTRE ASTER ET HMG EST IDENTIQUE:
+        IF(MODNUM(ITYP).EQ.0)THEN
+          DO 2421 , INO = 1, NNOTYP(ITYP)
+            ZI4(JCNXMA(ITYP)-1+(NMATYP(ITYP)-1)*NNOTYP(ITYP)+INO) =
+     &       CONNEX(IPOIN-1+INO) - 1
+ 2421     CONTINUE
+C       II) POUR LES TYPES DE MAILLE DONT LA NUMEROTATION DES NOEUDS
+C          ENTRE ASTER ET HMG EST DIFFERENTE (CF LRMTYP):
+        ELSE
+          DO 2422 , INO = 1, NNOTYP(ITYP)
+            ZI4(JCNXMA(ITYP)-1+(NMATYP(ITYP)-1)*NNOTYP(ITYP)+INO) =
+     &       CONNEX(IPOIN-1+NUANOM(ITYP,INO)) - 1
+ 2422     CONTINUE
+        ENDIF
+C
+  242 CONTINUE
+C
+C====
+C 4. Appel a HMG
+C====
+C
+C 4.1 ==> ASSIGNATION DES NOEUDS
+
+C       NUMERO DES NOEUDS
+        CALL WKVECT('&&'//NOMPRO//'.NBNOE','V V S',NBNOE,JNUMNO)
+        DO 411 i=1, NBNOE
+           ZI4(JNUMNO+i-1) = i
+411     CONTINUE
+
+C        write(6,*) 'NDIM=',NDIM,' NBNOE=', NBNOE
+C        do i=1,NBNOE*3
+C          write(6,*) 'COORDO(',i,')=',COORDO(i)
+C          if (mod(i,3).eq.0)   write(6,*)
+C        enddo
+C        do i=1,NBNOE
+C          write(6,*) 'NUM(',i,')=',ZI4(JNUMNO-1+i)
+C        enddo
+
+        call HMGSetMeshPoints(inputDataPointer, NDIM, NBNOE,COORDO,
+     &                        ZI4(JNUMNO), ierr) 
+        CALL ASSERT(ierr.EQ.0)
+
+
+C 4.2 ==> ASSIGNATION DES ELEMENTS : ON BOUCLE SUR LES NTYMAX TYPES 
+C       D'ELEMENTS ET À CHAQUE BOUCLE, ON TRANSFERT TOUS LES ELEMENTS
+C       D'UN TYPE DONNE
+
+        IDELEM = 0
+        DO 421 ITYP=1, NTYMAX
+
+          IF (NMATYP(ITYP).NE.0) THEN
+            CALL WKVECT('&&'//NOMPRO//'.NBMAIL.'//NOMTYP(ITYP),'V V S',
+     &                                             NMATYP(ITYP), JNUMEL)
+            DO 4211 I=1, NMATYP(ITYP)
+               IDELEM = IDELEM + 1
+               ZI4(JNUMEL+I-1) = IDELEM
+4211        CONTINUE
+C            write(6,*) 'TYPHMG(',ITYP,')=',TYPHMG(ITYP)
+C            write(6,*) 'NMATYP(',ITYP,')=',NMATYP(ITYP)
+C            do i=1,NMATYP(ITYP)
+C               write(6,*) 'no element=', i,' : ',
+C     &      (ZI4(JCNXMA(ITYP)+k-1+(i-1)*NNOTYP(ITYP)), k=1,NNOTYP(ITYP))
+C               write(6,*)
+C            enddo
+C            do i=1,NMATYP(ITYP)
+C               write(6,*) 'Numero de l''element=', ZI4(JNUMEL+i-1)
+C            enddo
+
+
+            call HMGSetMeshElements (inputDataPointer, TYPHMG(ITYP) ,
+     &                               NMATYP(ITYP), ZI4(JCNXMA(ITYP)),
+     &                               ZI4(JNUMEL), ierr )
+            CALL ASSERT(ierr.EQ.0)
+          ENDIF
+421     CONTINUE
+
+
+
+
+C====
+C 4. LA FIN
+C====
+C      Il ne faut pas détruire des objets passés à HMG avant d'avoir appelé HMGSetup 
+C      On fait donc la destruction dans apets3.F
+C      CALL JEDETC('V','&&'//NOMPRO,1)
+
+      CALL JEDEMA()
+C
+#endif
+C
+      END

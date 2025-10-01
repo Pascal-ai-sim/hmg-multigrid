@@ -1,0 +1,19 @@
+F comm /aster/v10/NEW10/astest/petsc01e.comm D 1
+F mail /aster/v10/NEW10/astest/petsc01e.mail D 20
+P version NEW10
+P nomjob petsc01e
+P ncpus 1
+P mpi_nbcpu 1
+P mpi_nbnoeud 1
+A memjeveux 125.000000
+P mem_aster 100
+A tpmax 60
+P memjob 1024000
+P tpsjob 1
+F mess ~/petsc01e.mess R 6
+F resu ~/petsc01e.resu R 8
+F erre ~/petsc01e.erre R 9
+P mode batch
+P actions make_etude
+P soumbtc oui
+P consbtc oui

@@ -1,0 +1,243 @@
+
+CFLAGS	        = -I${PETSC_DIR}/src/dm/mesh/sieve ${BOOST_INCLUDE} ${TRIANGLE_INCLUDE} ${TETGEN_INCLUDE}
+FFLAGS	        =
+CPPFLAGS        = ${SIEVE_FLAGS}
+FPPFLAGS        = 
+LOCDIR          = src/dm/mesh/examples/tutorials/
+EXAMPLESC       = ex1.c ex10.cxx ex12.cxx
+EXAMPLESF       = ex12f90.F90 mex12f90.F90
+MANSEC          = DA
+NP              = 1
+DISPLAY         = :0.0
+EXTRA_ARGS      =
+
+include ${PETSC_DIR}/bmake/common/base
+
+ex1: ex1.o   chkopts
+	-${CLINKER} -o ex1 ex1.o  ${PETSC_DM_LIB}
+	${RM} -f ex1.o
+
+ex2: ex2.o   chkopts
+	-${CLINKER} -o ex2 ex2.o  ${PETSC_DM_LIB}
+	${RM} -f ex2.o
+
+ex3: ex3.o   chkopts
+	-${CLINKER} -o ex3 ex3.o  ${PETSC_DM_LIB}
+	${RM} -f ex3.o
+
+ex5: ex5.o   chkopts
+	-${CLINKER} -o ex5 ex5.o  ${PETSC_DM_LIB}
+	${RM} -f ex5.o
+
+ex6: ex6.o   chkopts
+	-${CLINKER} -o ex6 ex6.o  ${PETSC_DM_LIB}
+	${RM} -f ex6.o
+
+ex7: ex7.o   chkopts
+	-${CLINKER} -o ex7 ex7.o  ${PETSC_DM_LIB}
+	${RM} -f ex7.o
+
+ex10: ex10.o   chkopts
+	-${CLINKER} -o ex10 ex10.o  ${PETSC_DM_LIB}
+	${RM} -f ex10.o
+
+ex11: ex11.o   chkopts
+	-${CLINKER} -o ex11 ex11.o  ${PETSC_DM_LIB}
+	${RM} -f ex11.o
+
+ex12: ex12.o mex12f90.o ex12f90.o chkopts
+	-${CLINKER} -o ex12 ex12.o ex12f90.o mex12f90.o ${PETSC_SNES_LIB}
+	${RM} -f ex12.o mex12f90.mod mex12f90.o ex12f90.o
+
+ex_coarsen: ex_coarsen.o   chkopts
+	-${CLINKER} -o ex_coarsen ex_coarsen.o  ${PETSC_DM_LIB}
+	${RM} -f ex_coarsen.o
+
+ex_coarsen_2: ex_coarsen_2.o   chkopts
+	-${CLINKER} -o ex_coarsen_2 ex_coarsen_2.o  ${PETSC_DM_LIB}
+	${RM} -f ex_coarsen_2.o
+
+ex_coarsen_3: ex_coarsen_3.o   chkopts
+	-${CLINKER} -o ex_coarsen_3 ex_coarsen_3.o  ${PETSC_DM_LIB}
+	${RM} -f ex_coarsen_3.o
+
+ex_interpolate_1: ex_interpolate_1.o   chkopts
+	-${CLINKER} -o ex_interpolate_1 ex_interpolate_1.o  ${PETSC_DM_LIB}
+	${RM} -f ex_interpolate_1.o
+
+ionChannel: ionChannel.o chkopts
+	-${CLINKER} -o ionChannel ionChannel.o ${PETSC_DM_LIB}
+	${RM} -f ionChannel.o
+
+subduction: subduction.o chkopts
+	-${CLINKER} -o subduction subduction.o ${PETSC_DM_LIB}
+	${RM} -f subduction.o
+
+stokes: stokes_quadrature.h stokes.o chkopts
+	-${CLINKER} -o stokes stokes.o ${PETSC_SNES_LIB}
+	${RM} -f stokes.o
+
+#-----------------------------------------------------------------
+runex1:
+	-@${MPIEXEC} -np ${NP} ./ex1 -dim 1 -use_zero_base 1 -base_file data/ex1_1d ${EXTRA_ARGS}
+
+debugex1:
+	-@${MPIEXEC} -np ${NP} ./ex1 -dim 1 -use_zero_base 1 -base_file data/ex1_1d ${EXTRA_ARGS} -start_in_debugger -display ${DISPLAY}
+
+valex1:
+	-@${MPIEXEC} -np ${NP} valgrind --tool=memcheck ./ex1 -dim 1 -use_zero_base 1 -base_file data/ex1_1d ${EXTRA_ARGS}
+
+runex1_pylith:
+	-@${MPIEXEC} -np ${NP} ./ex1 -dim 3 -file_type pylith -use_zero_base 0 -interpolate 0 -output_local 1 -base_file data/bm1b/bm1b ${EXTRA_ARGS}
+
+debugex1_pylith:
+	-${MPIEXEC} -np ${NP} ./ex1 -dim 3 -file_type pylith -use_zero_base 0 -interpolate 0 -output_local 1 -base_file data/bm1b/bm1b ${EXTRA_ARGS} -start_in_debugger -display ${DISPLAY}
+
+valex1_pylith:
+	-@${MPIEXEC} -np ${NP} valgrind --tool=memcheck ./ex1 -dim 3 -file_type pylith -use_zero_base 0 -interpolate 0 -output_local 1 -base_file data/bm1b/bm1b ${EXTRA_ARGS}
+
+runex1_pylith2:
+	-@${MPIEXEC} -np ${NP} ./ex1 -dim 3 -file_type pylith -use_zero_base 0 -interpolate 0 -output_local 1 -base_file data/bm1m/bm1m ${EXTRA_ARGS}
+
+debugex1_pylith2:
+	-@${MPIEXEC} -np ${NP} ./ex1 -dim 3 -file_type pylith -use_zero_base 0 -interpolate 0 -output_local 1 -base_file data/bm1m/bm1m ${EXTRA_ARGS} -start_in_debugger -display ${DISPLAY}
+
+runex1_pylith_split:
+	-@${MPIEXEC} -np ${NP} ./ex1 -dim 3 -file_type pylith -use_zero_base 0 -interpolate 0 -output_local 1 -base_file data/splitFaultTest/splittest ${EXTRA_ARGS}
+
+runex1_2:
+	-@${MPIEXEC} -np ${NP} ./ex1 -dim 2 -use_zero_base 1 -base_file data/ex1_2d ${EXTRA_ARGS}
+
+valex1_2:
+	-@${MPIEXEC} -np ${NP} valgrind --tool=memcheck ./ex1 -dim 2 -use_zero_base 1 -base_file data/ex1_2d ${EXTRA_ARGS}
+
+runex1_2_hex:
+	-@${MPIEXEC} -np ${NP} ./ex1 -dim 2 -use_zero_base 1 -base_file data/ex1_2d_hex ${EXTRA_ARGS}
+
+runex1_3:
+	-@${MPIEXEC} -np ${NP} ./ex1 -dim 3 -use_zero_base 1 -base_file data/ex1_3d ${EXTRA_ARGS}
+
+runex1_3_hex:
+	-@${MPIEXEC} -np ${NP} ./ex1 -dim 3 -use_zero_base 1 -base_file data/ex1_3d_hex ${EXTRA_ARGS}
+
+runex2:
+	-@${MPIEXEC} -np ${NP} ./ex2 -dim 2 ${EXTRA_ARGS}
+
+valex2:
+	-@${MPIEXEC} -np ${NP} valgrind --tool=memcheck ./ex2 -dim 2 ${EXTRA_ARGS}
+
+valex2_3:
+	-@valgrind --tool=memcheck ./ex2 -dim 3 -refinement_limit 0.05 ${EXTRA_ARGS}
+
+debugex2:
+	-@${MPIEXEC} -np ${NP} ./ex2 -dim 2 ${EXTRA_ARGS} -start_in_debugger -display ${DISPLAY}
+
+runex2_3:
+	-@${MPIEXEC} -np ${NP} ./ex2 -dim 3 ${EXTRA_ARGS}
+
+runex3:
+	-@${MPIEXEC} -np ${NP} ./ex3 -dim 2 ${EXTRA_ARGS}
+
+valex3:
+	-@${MPIEXEC} -np ${NP} valgrind --tool=memcheck ./ex3 -dim 2 ${EXTRA_ARGS}
+
+valex3_3:
+	-@valgrind --tool=memcheck ./ex3 -dim 3 -refinement_limit 0.05 ${EXTRA_ARGS}
+
+debugex3:
+	-@${MPIEXEC} -np ${NP} ./ex3 -dim 2 ${EXTRA_ARGS} -start_in_debugger -display ${DISPLAY}
+
+runex4:
+	-@${MPIEXEC} -np ${NP} ./ex4 -dim 2 ${EXTRA_ARGS}
+
+runex5:
+	-@${MPIEXEC} -np ${NP} ./ex5 -dim 1 -use_zero_base 1 -base_file data/ex1_1d ${EXTRA_ARGS}
+
+runex5_2:
+	-@${MPIEXEC} -np ${NP} ./ex5 -dim 2 -use_zero_base 1 -base_file data/ex1_2d ${EXTRA_ARGS}
+
+runex5_3:
+	-@${MPIEXEC} -np ${NP} ./ex5 -dim 3 -use_zero_base 1 -base_file data/ex1_3d ${EXTRA_ARGS}
+
+runex6:
+	-@${MPIEXEC} -np ${NP} ./ex6 -dim 2 ${EXTRA_ARGS}
+
+testex1_1:
+	-@${MPIEXEC} -np ${NP} ./ex1 -dim 1 -use_zero_base 1 -base_file data/ex1_1d > /dev/null 2>&1; \
+    if (${DIFF} data/ex1_1d.lcon testMesh.lcon) then true; \
+	else echo "Possible problem with ex1_1, diffs above"; fi; \
+    if (${DIFF} data/ex1_1d.nodes testMesh.nodes) then true; \
+	else echo "Possible problem with ex1_1, diffs above"; fi
+
+testex1_2:
+	-@${MPIEXEC} -np ${NP} ./ex1 -dim 2 -use_zero_base 1 -base_file data/ex1_2d > /dev/null 2>&1; \
+    if (${DIFF} data/ex1_2d.lcon testMesh.lcon) then true; \
+	else echo "Possible problem with ex1_2, diffs above"; fi; \
+    if (${DIFF} data/ex1_2d.nodes testMesh.nodes) then true; \
+	else echo "Possible problem with ex1_2, diffs above"; fi
+
+testex1_3:
+	-@${MPIEXEC} -np ${NP} ./ex1 -dim 3 -use_zero_base 1 -base_file data/ex1_3d > /dev/null 2>&1; \
+    if (${DIFF} data/ex1_3d.lcon testMesh.lcon) then true; \
+	else echo "Possible problem with ex1_3, diffs above"; fi; \
+    if (${DIFF} data/ex1_3d.nodes testMesh.nodes) then true; \
+	else echo "Possible problem with ex1_3, diffs above"; fi
+
+testex1_4:
+	-@${MPIEXEC} -np 5 ./ex1 -dim 3 -file_type pylith -output_local 1 -base_file data/bm1b/bm1b > /dev/null 2>&1; \
+    if (${DIFF} data/bm1b/bm1b.0.connect testMesh.0.connect) then true; \
+	else echo "Possible problem with ex1_4, diffs above"; fi; \
+    if (${DIFF} data/bm1b/bm1b.0.coord testMesh.0.coord) then true; \
+	else echo "Possible problem with ex1_4, diffs above"; fi; \
+    if (${DIFF} data/bm1b/bm1b.1.connect testMesh.1.connect) then true; \
+	else echo "Possible problem with ex1_4, diffs above"; fi; \
+    if (${DIFF} data/bm1b/bm1b.1.coord testMesh.1.coord) then true; \
+	else echo "Possible problem with ex1_4, diffs above"; fi; \
+    if (${DIFF} data/bm1b/bm1b.2.connect testMesh.2.connect) then true; \
+	else echo "Possible problem with ex1_4, diffs above"; fi; \
+    if (${DIFF} data/bm1b/bm1b.2.coord testMesh.2.coord) then true; \
+	else echo "Possible problem with ex1_4, diffs above"; fi; \
+    if (${DIFF} data/bm1b/bm1b.3.connect testMesh.3.connect) then true; \
+	else echo "Possible problem with ex1_4, diffs above"; fi; \
+    if (${DIFF} data/bm1b/bm1b.3.coord testMesh.3.coord) then true; \
+	else echo "Possible problem with ex1_4, diffs above"; fi; \
+    if (${DIFF} data/bm1b/bm1b.4.connect testMesh.4.connect) then true; \
+	else echo "Possible problem with ex1_4, diffs above"; fi; \
+    if (${DIFF} data/bm1b/bm1b.4.coord testMesh.4.coord) then true; \
+	else echo "Possible problem with ex1_4, diffs above"; fi
+
+testex2_1:
+	-@${MPIEXEC} -np 1 ./ex2 -dim 2 -refinement_limit 0.0625 > /dev/null 2>&1; \
+    if (${DIFF} data/ex2_1.vtk testMesh.vtk) then true; \
+	else echo "Possible problem with ex2_1, diffs above"; fi
+
+testex2_2:
+	-@${MPIEXEC} -np 2 ./ex2 -dim 2 -refinement_limit 0.0625 > /dev/null 2>&1; \
+    if (${DIFF} data/ex2_1.vtk testMesh.vtk) then true; \
+	else echo "Possible problem with ex2_1, diffs above"; fi
+
+testex2_3:
+	-@${MPIEXEC} -np 3 ./ex2 -dim 2 -refinement_limit 0.0625 > /dev/null 2>&1; \
+    if (${DIFF} data/ex2_1.vtk testMesh.vtk) then true; \
+	else echo "Possible problem with ex2_1, diffs above"; fi
+
+debugex4:
+	-@${MPIEXEC} -np ${NP} ./ex4 ${EXTRA_ARGS} -start_in_debugger -display ${DISPLAY}
+
+runex10:
+	-@${MPIEXEC} -np 2 ./ex10 -partitioner zoltan -test 1 > ex10_1.tmp 2>&1; \
+    if (${DIFF} output/ex10_1.out ex10_1.tmp) then true; \
+    else echo "Possible problem with ex10_1, diffs above"; fi; \
+    ${RM} -f ex10_1.tmp
+
+
+TESTEXAMPLES_SIEVE 		  = ex1.PETSc testex1_1 testex1_2 testex1_3 testex1_4 ex1.rm ex2.PETSc testex2_1 testex2_2 testex2_3 ex2.rm ex10.PETSc runex10 ex10.rm
+TESTEXAMPLES_C  		  = 
+TESTEXAMPLES_C_X11  	  = 
+TESTEXAMPLES_FORTRAN	  = 
+TESTEXAMPLES_F90          = 
+TESTEXAMPLES_C_X11_MPIUNI = 
+TESTEXAMPLES_C_COMPLEX	  = 
+TESTEXAMPLES_C_NOCOMPLEX  = 
+
+include ${PETSC_DIR}/bmake/common/test

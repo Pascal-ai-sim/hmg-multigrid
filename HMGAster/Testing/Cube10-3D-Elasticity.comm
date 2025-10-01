@@ -1,0 +1,40 @@
+DEBUT(ERREUR=_F(ERREUR_F='ABORT'))
+
+MAIL=LIRE_MAILLAGE(FORMAT='MED',);
+
+
+MATER=DEFI_MATERIAU(ELAS=_F(E=180000.0,
+                            NU=0.3,
+                            RHO=7700.0,
+                            ALPHA=1.5e-05,),
+                    THER=_F(LAMBDA=15.0),
+                            );
+
+MODT=AFFE_MODELE(MAILLAGE=MAIL,
+                 AFFE=_F(TOUT='OUI',
+                         PHENOMENE='THERMIQUE',
+                         MODELISATION='3D',),);
+
+CHMAT=AFFE_MATERIAU(MAILLAGE=MAIL,
+                    AFFE=_F(TOUT='OUI',
+                            MATER=MATER,),);
+
+CHT1=AFFE_CHAR_THER(MODELE=MODT,
+                   FLUX_REP=_F(GROUP_MA='Press',
+                               FLUN=0.1,),);
+
+CHT2=AFFE_CHAR_CINE(MODELE=MODT,
+                  THER_IMPO=_F(GROUP_MA='Encast',
+                               TEMP=0.0,),);
+
+RESU=THER_LINEAIRE(MODELE=MODT,
+                   CHAM_MATER=CHMAT,
+                   SOLVEUR=_F(METHODE='PETSC',RENUM='SANS',ALGORITHME='CR',
+                              PRE_COND='HMG',
+                   ),
+                   EXCIT=(_F(CHARGE=CHT1,),
+                          _F(CHARGE=CHT2,),
+                          ),
+                   INFO=2,);
+
+FIN();

@@ -1,0 +1,71 @@
+
+DEBUT()
+
+#
+# LECTURE DU MAILLAGE AU FORMAT MED
+#
+
+MAIL=LIRE_MAILLAGE(FORMAT='MED',);
+# DEFINITION DES ELEMENTS FINIS UTILISES
+#
+
+MODMECA=AFFE_MODELE(MAILLAGE=MAIL,
+                    AFFE=(_F(GROUP_MA='Volume',
+                             PHENOMENE='MECANIQUE',
+                             MODELISATION='3D',),
+                          _F(GROUP_MA='Face',
+                             PHENOMENE='MECANIQUE',
+                             MODELISATION='DKT',),
+                          _F(GROUP_MA='Edge',
+                             PHENOMENE='MECANIQUE',
+                             MODELISATION='POU_D_T',),
+                             ),);
+#
+# DEFINITION DU MATERIAU UTILISE
+#
+
+ACIER=DEFI_MATERIAU(ELAS=_F(E=2.04E11,
+                            NU=0.3,),);
+
+CHMAT=AFFE_MATERIAU(MAILLAGE=MAIL,
+                    AFFE=_F(TOUT='OUI',
+                            MATER=ACIER,),);
+#
+# DEFINITION DES CONDITIONS AUX LIMITES ET DU CHARGEMENT
+#   AU POINT A : ENCASTREMENT
+#   AU POINT B : FORCE IMPOSEE
+#                FY = 100000. N (FX,FZ,MX,MY,MZ NULLES)
+#
+
+BLOQUAGE=AFFE_CHAR_MECA(MODELE=MODMECA,
+                        DDL_IMPO=_F(GROUP_MA='Face',
+                                    LIAISON='ENCASTRE',),);
+
+CHARGT=AFFE_CHAR_MECA(MODELE=MODMECA,
+                      FORCE_NODALE=_F(NOEUD='N1',
+                                      FY=100000.0,),);
+#
+# CARACTERISTIQUES DES POUTRES : PAS DE COEFFICIENT
+# DE FLEXIBILITE
+
+CARA_POU=AFFE_CARA_ELEM(MODELE=MODMECA,
+                        POUTRE=_F(GROUP_MA=('Edge',),
+                                  SECTION='CERCLE',
+                                  CARA=('R'),
+                                  VALE=(1.),),
+                        COQUE=_F(GROUP_MA=('Face',),
+                                 EPAIS=1.,),
+                        );
+#
+# RESOLUTION DU PROBLEME ELASTIQUE
+#
+
+RESU1=MECA_STATIQUE(MODELE=MODMECA,
+                    CHAM_MATER=CHMAT,
+                    CARA_ELEM=CARA_POU,
+                    SOLVEUR=_F(METHODE='PETSC',
+                               ALGORITHME='GMRES',
+                               PRE_COND='HMG'),
+                    EXCIT=(_F(CHARGE=BLOQUAGE,),
+                           _F(CHARGE=CHARGT,),),);
+FIN();

@@ -1,0 +1,42 @@
+DEBUT(MEMOIRE=_F(DYNAMIQUE=1))
+
+MAIL=LIRE_MAILLAGE(FORMAT='MED',);
+
+
+MATER=DEFI_MATERIAU(ELAS=_F(E=180000.0,
+                            NU=0.3,
+                            RHO=7700.0,
+                            ALPHA=1.5e-05,),
+                    THER=_F(LAMBDA=15.0),
+                            );
+
+MODT=AFFE_MODELE(MAILLAGE=MAIL,
+                 AFFE=_F(TOUT='OUI',
+                         PHENOMENE='MECANIQUE',
+                         MODELISATION='3D',),);
+
+CHMAT=AFFE_MATERIAU(MAILLAGE=MAIL,
+                    AFFE=_F(TOUT='OUI',
+                            MATER=MATER,),);
+
+CHT1=AFFE_CHAR_MECA(MODELE=MODT,
+                   PRES_REP=_F(GROUP_MA='INT',
+                               PRES=1.E4,),);
+
+CHT2=AFFE_CHAR_CINE(MODELE=MODT,
+                    MECA_IMPO=_F(GROUP_MA='FACE_BAS',
+                                 DX=0.0, DY=0.0, DZ=0.0,
+                               ),);
+
+RESU=MECA_STATIQUE(MODELE=MODT,
+                   CHAM_MATER=CHMAT,
+                   SOLVEUR=_F(METHODE='PETSC',RENUM='SANS',ALGORITHME='CR',
+                              PRE_COND='HMG',LISSEUR='SOR', ITER_LISSEUR=3, NB_NIVEAU=2,
+#                              PRE_COND='SOR',
+                              ),
+                   EXCIT=(_F(CHARGE=CHT1,),
+                          _F(CHARGE=CHT2,),
+                          ),
+                   INFO=2,);
+
+FIN();
