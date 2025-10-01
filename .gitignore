@@ -84,3 +84,8 @@ Testing/Temporary/
 # Platform specific
 Thumbs.db
 *.directory
+
+# Large test data files (use external hosting or Git LFS if needed)
+# Large files not accepted by Git, so not commited ( greater than 100MB)
+HMGTestData/cube*.bin
+HMGTestData/cube*.matbin
